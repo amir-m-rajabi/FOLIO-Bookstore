@@ -12,156 +12,36 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./components/header/header.css">
+    <link rel="stylesheet" href="./components/homePage/heroSection/heroSection.css">
+    <link rel="stylesheet" href="./components/homePage/genresSection/genresSection.css">
   </head>
 
   <body>
     <!-- Header -->
     <header class="header">
-      <div class="container header__container">
-        <!-- Logo -->
-        <a href="index.html" class="logo" aria-label="FOLIO Home">
-          <span class="logo__icon">F</span>
-          <span class="logo__text">OLIO</span>
-        </a>
 
-        <!-- Navigation -->
-        <nav class="navigation" aria-label="Main navigation">
-          <ul class="navigation__list">
-            <li>
-              <a
-                href="index.html"
-                class="navigation__link navigation__link--active"
-              >
-                Home
-              </a>
-            </li>
-
-            <li>
-              <a href="#" class="navigation__link">
-                Shop
-              </a>
-            </li>
-
-            <li>
-              <a href="#" class="navigation__link navigation__link--dropdown">
-                Categories
-                <span class="navigation__arrow"></span>
-              </a>
-            </li>
-
-            <li>
-              <a href="#" class="navigation__link"> Best Sellers </a>
-            </li>
-
-            <li>
-              <a href="#" class="navigation__link"> New Arrivals </a>
-            </li>
-          </ul>
-        </nav>
-
-        <!-- Search -->
-        <form class="header__search" role="search">
-          <button
-            type="submit"
-            class="search__button"
-            aria-label="Search books"
-          >
-            <svg viewBox="0 0 24 24" fill="none">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="m16 16 4 4"></path>
-            </svg>
-          </button>
-
-          <input
-            type="search"
-            class="search__input"
-            placeholder="Search books..."
-            aria-label="Search books"
-          />
-        </form>
-
-        <!-- Header Actions -->
-        <div class="header__actions">
-          <!-- Wishlist -->
-          <a href="#" class="header__action" aria-label="Wishlist">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
-              />
-            </svg>
-
-            <span class="action__badge" id="wishlist-count">0</span>
-          </a>
-
-          <!-- Shopping Cart -->
-          <a href="#" class="header__action" aria-label="Shopping cart">
-            <svg viewBox="0 0 24 24" fill="none">
-              <path
-                d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"
-              />
-              <circle cx="10" cy="20" r="1" />
-              <circle cx="18" cy="20" r="1" />
-            </svg>
-
-            <span class="action__badge" id="cart-count">0</span>
-          </a>
-        </div>
-      </div>
     </header>
 
     <!-- Main Content -->
     <main>
       <!-- Hero Section -->
       <section class="hero">
-        <!-- Future Three.js Scene -->
-        <div class="hero__scene" aria-hidden="true">
-          <!-- Three.js Canvas will be added here later -->
-        </div>
 
-        <!-- Hero Content -->
-        <div class="container hero__container">
-          <div class="hero__content">
-            <span class="hero__eyebrow">
-              THE ONLINE BOOKSTORE
-            </span>
-
-            <h1 class="hero__title">
-              Discover Your
-              <span>Next Chapter</span>
-            </h1>
-
-            <p class="hero__description">
-              A world of books awaits. Explore, read, and bring home your next
-              favorite story.
-            </p>
-
-            <div class="hero__buttons">
-              <a href="#" class="button button--primary">
-                Explore Books
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Future 3D Book Object -->
-          <div class="hero__book" aria-hidden="true">
-            <!-- 3D Book will be added here later -->
-          </div>
-        </div>
-
-        <!-- Scroll Indicator -->
-        <a href="#next-section" class="hero__scroll">
-          <span class="hero__scroll-icon">↓</span>
-
-          <span>Scroll to explore</span>
-        </a>
       </section>
 
-      <!-- Next Homepage Section -->
-      <section id="next-section">
-        <!-- Next section will be added later -->
+      <!-- genres Section -->
+      <section class="genres" id="genres">
+
+      </section>
+
+      <!-- bookshelves Section -->
+      <section class="bookshelves" id="bookshelves">
+
       </section>
     </main>
+
+    <script type="module" src="./js/main.js"></script>
   </body>
 </html>

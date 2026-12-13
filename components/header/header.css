@@ -1,0 +1,505 @@
+/* ================================
+   HEADER
+================================ */
+
+.header {
+    position: sticky;
+    top: 20px;
+    margin-bottom: -66px;
+
+    width: calc(100% - 70px);
+    max-width: calc(var(--container-width) - 150px);
+
+    height: 66px;
+    margin-inline: auto;
+
+    z-index: 100;
+
+    background: rgba(15, 10, 7, 0.32);
+
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+
+    border: 1px solid rgba(229, 197, 138, 0.16);
+    border-radius: var(--space-xl);
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ================================
+   HEADER CONTAINER
+================================ */
+
+.header__container {
+    height: 100%;
+
+    padding: 0 3rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 50px;
+}
+
+
+/* ================================
+   LOGO
+================================ */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    flex-shrink: 0;
+}
+
+.logo__icon {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 600;
+
+    color: var(--color-primary-light);
+}
+
+.logo__text {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 600;
+
+    letter-spacing: 0.12em;
+
+    color: var(--color-text-primary);
+}
+
+
+/* ================================
+   NAVIGATION
+================================ */
+
+.navigation {
+    flex-shrink: 0;
+}
+
+.navigation__list {
+    display: flex;
+    align-items: center;
+
+    gap: 28px;
+}
+
+.navigation__item {
+    position: relative;
+}
+
+.navigation__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    position: relative;
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    color: var(--color-text-primary);
+
+    transition: color var(--transition-fast);
+}
+
+.navigation__link:hover,
+.navigation__link--active {
+    color: var(--color-primary-light);
+}
+
+.navigation__link--active::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -12px;
+
+    width: 100%;
+    height: 2px;
+
+    background-color: var(--color-primary);
+}
+
+
+/* ================================
+   MEGA MENU PARENT
+================================ */
+
+.navigation__item--mega {
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* ================================
+   DROPDOWN ARROW
+================================ */
+
+.navigation__link--dropdown {
+    transition: color 0.3s ease;
+}
+
+/* Keep link highlighted while menu is open */
+
+.navigation__item--mega:hover > .navigation__link,
+.navigation__item--mega:focus-within > .navigation__link {
+    color: var(--color-primary-light);
+}
+
+
+/* Arrow */
+
+.navigation__arrow {
+    width: 7px;
+    height: 7px;
+
+    border-right: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+
+    transform: rotate(45deg) translateY(-2px);
+
+    transition: transform 0.3s ease;
+}
+
+
+/* Arrow Rotation */
+
+.navigation__item--mega:hover .navigation__arrow,
+.navigation__item--mega:focus-within .navigation__arrow {
+    transform: rotate(225deg) translate(-2px, -1px);
+}
+
+
+/* ================================
+   HOVER BRIDGE
+================================ */
+
+/*
+   This invisible area belongs to the parent li.
+   It connects the navigation link to the mega menu.
+*/
+
+.navigation__item--mega::after {
+    content: "";
+
+    position: absolute;
+
+    top: 100%;
+    left: -20px;
+    right: -20px;
+
+    height: 28px;
+}
+
+
+/* ================================
+   MEGA MENU
+================================ */
+
+.mega-menu {
+    position: absolute;
+
+    top: calc(100% + 28px);
+    left: 50%;
+
+    width: 850px;
+
+    padding: 32px;
+
+    background: rgba(31, 22, 16, 0.97);
+
+    border: 1px solid rgba(229, 197, 138, 0.2);
+    border-radius: 14px;
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        0 5px 15px rgba(0, 0, 0, 0.15);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translate(-40%, 10px);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s linear 0.25s;
+
+    z-index: 200;
+}
+
+
+/* ================================
+   SHOW MEGA MENU
+================================ */
+
+.navigation__item--mega:hover > .mega-menu,
+.navigation__item--mega:focus-within > .mega-menu {
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translate(-40%, 0);
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s;
+}
+
+
+/* ================================
+   MEGA MENU CONTENT
+================================ */
+
+.mega-menu__content {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 30px;
+}
+
+
+/* Columns */
+
+.mega-menu__column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+
+/* Titles */
+
+.mega-menu__title {
+    margin-bottom: 18px;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--color-primary-light);
+
+    color: var(--color-primary-light);
+
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.mega-menu__title--secondary {
+    margin-top: 24px;
+}
+
+
+/* Links */
+
+.mega-menu__list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 13px;
+}
+
+.mega-menu__list a {
+    display: inline-block;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.82rem;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.mega-menu__list a:hover {
+    color: var(--color-primary-light);
+    transform: translateX(4px);
+}
+
+
+/* Explore All */
+
+.mega-menu__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 30px;
+
+    color: var(--color-primary-light);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    transition: gap 0.25s ease;
+}
+
+.mega-menu__all:hover {
+    gap: 16px;
+}
+
+.mega-menu__all span {
+    font-size: 1.1rem;
+}
+
+
+/* ================================
+   SEARCH BOX
+================================ */
+
+.header__search {
+    display: flex;
+    align-items: center;
+
+    width: 400px;
+    height: 36px;
+
+    padding: 0 14px;
+    gap: 10px;
+
+    border: 1px solid rgba(229, 197, 138, 0.28);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.055);
+
+    transition:
+        border-color var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.header__search:focus-within {
+    border-color: var(--color-primary);
+
+    background: rgba(255, 255, 255, 0.09);
+}
+
+
+/* Search Button */
+
+.search__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: transparent;
+    color: var(--color-text-primary);
+}
+
+.search__button svg {
+    width: 21px;
+    height: 21px;
+
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+}
+
+
+/* Search Input */
+
+.search__input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+
+    color: var(--color-text-primary);
+}
+
+.search__input::placeholder {
+    color: var(--color-text-secondary);
+}
+
+
+/* ================================
+   HEADER ACTIONS
+================================ */
+
+.header__actions {
+    display: flex;
+    align-items: center;
+
+    gap: 24px;
+
+    flex-shrink: 0;
+}
+
+.header__action {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 32px;
+
+    color: var(--color-text-primary);
+
+    transition: color var(--transition-fast);
+}
+
+.header__action:hover {
+    color: var(--color-primary-light);
+}
+
+.header__action svg {
+    width: 25px;
+    height: 25px;
+
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* ================================
+   ACTION BADGE
+================================ */
+
+.action__badge {
+    position: absolute;
+
+    top: -5px;
+    right: -9px;
+
+    min-width: 17px;
+    height: 17px;
+
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: var(--color-primary);
+    color: var(--color-bg-primary);
+
+    font-family: var(--font-body);
+    font-size: 0.65rem;
+    font-weight: 700;
+}
