@@ -1,0 +1,748 @@
+/* =========================================
+   BOOKSHELF SECTION
+========================================= */
+
+.bookshelf-section {
+    position: relative;
+    width: 100%;
+    padding: 35px 0;
+    overflow: hidden;
+}
+
+
+/* =========================================
+   BOOKSHELF HEADER
+========================================= */
+
+.bookshelf__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.bookshelf__eyebrow {
+    margin-bottom: 12px;
+
+    color: var(--color-primary);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.bookshelf__title {
+    margin-bottom: 12px;
+
+    color: var(--color-text-primary);
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.bookshelf__description {
+    max-width: 480px;
+    margin-bottom: 22px;
+
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.bookshelf__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        gap 0.25s ease,
+        color 0.25s ease;
+}
+
+.bookshelf__link:hover {
+    gap: 14px;
+    color: var(--color-primary-light);
+}
+
+
+/* =========================================
+   BOOKSHELF BACKGROUND
+========================================= */
+
+.bookshelf {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: 680px;
+
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+
+    padding: 70px 0 20px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(15, 10, 7, 0.27),
+            rgba(15, 10, 7, 0.27)
+        ),
+        url("../../../assets/images/BookshelfSection_bg.webp");
+
+    background-repeat: no-repeat;
+    background-position: 50% 17%;
+    background-size: cover;
+}
+
+
+/* Top Fade */
+
+.bookshelf::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 110px;
+
+    z-index: 4;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-bg-primary) 0%,
+        rgba(22, 15, 11, 0.75) 25%,
+        rgba(22, 15, 11, 0.3) 65%,
+        transparent 100%
+    );
+}
+
+
+/* Bottom Fade */
+
+.bookshelf::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 110px;
+
+    z-index: 4;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to top,
+        var(--color-bg-primary) 0%,
+        rgba(22, 15, 11, 0.75) 25%,
+        rgba(22, 15, 11, 0.3) 65%,
+        transparent 100%
+    );
+}
+
+
+/* =========================================
+   SHELF ROWS
+========================================= */
+
+.bookshelf__row {
+    position: relative;
+
+    width: 75%;
+    height: 100%;
+    min-width: 0;
+
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    cursor: grab;
+
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.bookshelf__row:active {
+    cursor: grabbing;
+}
+
+.bookshelf__row--top {
+    align-items: flex-start;
+}
+
+.bookshelf__row--bottom {
+    align-items: flex-end;
+}
+
+
+/* =========================================
+   CAROUSEL TRACK
+========================================= */
+
+.bookshelf__track {
+    display: flex;
+    align-items: center;
+
+    width: max-content;
+    flex: 0 0 auto;
+
+    gap: 20px;
+    padding: 12px 0;
+
+    will-change: transform;
+}
+
+
+/* =========================================
+   CAROUSEL GROUP
+========================================= */
+
+.bookshelf__group {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+
+    width: max-content;
+    flex: 0 0 auto;
+
+    gap: 20px;
+}
+
+
+/* =========================================
+   EDGE FADE
+========================================= */
+
+.bookshelf__row::before,
+.bookshelf__row::after {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    width: 65px;
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+.bookshelf__row::before {
+    left: 0;
+
+    background: linear-gradient(
+        to right,
+        rgba(25, 17, 12, 0.75),
+        transparent
+    );
+}
+
+.bookshelf__row::after {
+    right: 0;
+
+    background: linear-gradient(
+        to left,
+        rgba(25, 17, 12, 0.85),
+        transparent
+    );
+}
+
+
+/* =========================================
+   PRODUCT CARD - GENERAL
+========================================= */
+
+.product-card {
+    position: relative;
+
+    width: 280px;
+    flex: 0 0 280px;
+
+    padding: 12px;
+    overflow: hidden;
+
+    background: linear-gradient(
+        145deg,
+        rgba(48, 34, 25, 0.96),
+        rgba(27, 19, 14, 0.98)
+    );
+
+    border: 1px solid rgba(201, 161, 91, 0.2);
+    border-radius: 18px;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+
+    border-color: rgba(201, 161, 91, 0.55);
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(201, 161, 91, 0.08);
+}
+
+
+/* =========================================
+   PRODUCT VISUAL
+========================================= */
+
+.product-card__visual {
+    position: relative;
+
+    height: 260px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(201, 161, 91, 0.18),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #3b2b20,
+            #211711
+        );
+
+    border-radius: 12px;
+}
+
+
+/* Product Badge */
+
+.product-card__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+
+    padding: 6px 11px;
+
+    background: rgba(201, 161, 91, 0.17);
+    border: 1px solid rgba(201, 161, 91, 0.45);
+    border-radius: 30px;
+
+    color: var(--color-primary-light);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+
+/* Wishlist */
+
+.product-card__wishlist {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(15, 10, 7, 0.5);
+    border: 1px solid rgba(229, 197, 138, 0.2);
+    border-radius: 50%;
+
+    color: var(--color-text-primary);
+
+    cursor: pointer;
+
+    transition:
+        color 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.product-card__wishlist:hover {
+    color: #e58b83;
+    background: rgba(229, 139, 131, 0.12);
+    border-color: rgba(229, 139, 131, 0.4);
+}
+
+.product-card__wishlist svg {
+    width: 18px;
+    height: 18px;
+
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Book Cover */
+
+.product-card__image-link {
+    width: 62%;
+    height: 82%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.4s ease;
+}
+
+.product-card__image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+        8px 12px 10px rgba(0, 0, 0, 0.4)
+    );
+
+    transition: transform 0.4s ease;
+}
+
+.product-card:hover .product-card__image {
+    transform: scale(1.06);
+}
+
+
+/* =========================================
+   PRODUCT CONTENT
+========================================= */
+
+.product-card__content {
+    padding: 15px 5px 5px;
+}
+
+.product-card__details {
+    margin-bottom: 12px;
+}
+
+.product-card__title {
+    margin-bottom: 4px;
+
+    font-family: var(--font-heading);
+    font-size: 1.55rem;
+    font-weight: 600;
+
+    color: var(--color-text-primary);
+}
+
+.product-card__title a {
+    transition: color 0.25s ease;
+}
+
+.product-card__title a:hover {
+    color: var(--color-primary-light);
+}
+
+.product-card__author {
+    font-size: 0.82rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* =========================================
+   PRODUCT RATING
+========================================= */
+
+.product-card__rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-bottom: 15px;
+}
+
+.product-card__star {
+    color: var(--color-primary);
+    font-size: 1rem;
+}
+
+.product-card__score {
+    color: var(--color-text-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.product-card__reviews {
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+}
+
+
+/* =========================================
+   PRODUCT FOOTER
+========================================= */
+
+.product-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-top: 12px;
+
+    border-top: 1px solid rgba(229, 197, 138, 0.13);
+}
+
+
+/* Price */
+
+.product-card__price {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.product-card__current-price {
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--color-primary-light);
+}
+
+.product-card__old-price {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    text-decoration: line-through;
+}
+
+
+/* Add To Cart */
+
+.product-card__cart {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-primary);
+    border-radius: 50%;
+
+    color: var(--color-bg-primary);
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.product-card__cart:hover {
+    background: var(--color-primary-light);
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 16px rgba(201, 161, 91, 0.25);
+}
+
+.product-card__cart svg {
+    width: 21px;
+    height: 21px;
+
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================================
+   PRODUCT CARD - BOOKSHELF
+========================================= */
+
+.bookshelf__track .product-card {
+    position: relative;
+
+    width: 190px;
+    height: 260px;
+
+    flex: 0 0 190px;
+
+    display: flex;
+    flex-direction: column;
+
+    box-sizing: border-box;
+
+    padding: 8px;
+    border-radius: 13px;
+}
+
+
+/* Product Visual */
+
+.bookshelf__track .product-card__visual {
+    width: 100%;
+    height: 125px;
+    flex: 0 0 125px;
+
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+
+/* Book Cover */
+
+.bookshelf__track .product-card__image-link {
+    width: 60%;
+    height: 95%;
+
+    flex: 0 0 auto;
+}
+
+
+/* Badge */
+
+.bookshelf__track .product-card__badge {
+    top: 7px;
+    left: 7px;
+
+    padding: 4px 7px;
+
+    font-size: 0.6rem;
+}
+
+
+/* Wishlist */
+
+.bookshelf__track .product-card__wishlist {
+    top: 7px;
+    right: 7px;
+
+    width: 27px;
+    height: 27px;
+}
+
+.bookshelf__track .product-card__wishlist svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* Content */
+
+.bookshelf__track .product-card__content {
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 9px 3px 3px;
+}
+
+.bookshelf__track .product-card__details {
+    height: 43px;
+    min-height: 43px;
+    max-height: 43px;
+
+    flex: 0 0 43px;
+
+    margin-bottom: 6px;
+    overflow: hidden;
+}
+
+.bookshelf__track .product-card__title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+
+    font-size: 1.2rem;
+    margin-bottom: 2px;
+}
+
+.bookshelf__track .product-card__author {
+    display: block;
+
+    width: 100%;
+
+    font-size: 0.7rem;
+    line-height: 1.4;
+
+    white-space: normal;
+    overflow: hidden;
+}
+
+
+/* Rating */
+
+.bookshelf__track .product-card__rating {
+    gap: 4px;
+    margin-bottom: 8px;
+
+    flex: 0 0 auto;
+}
+
+.bookshelf__track .product-card__star {
+    font-size: 0.8rem;
+}
+
+.bookshelf__track .product-card__score {
+    font-size: 0.72rem;
+}
+
+.bookshelf__track .product-card__reviews {
+    font-size: 0.63rem;
+}
+
+
+/* Footer */
+
+.bookshelf__track .product-card__footer {
+    margin-top: auto;
+    padding-top: 7px;
+
+    flex: 0 0 auto;
+}
+
+.bookshelf__track .product-card__price {
+    gap: 5px;
+}
+
+.bookshelf__track .product-card__current-price {
+    font-size: 1rem;
+}
+
+.bookshelf__track .product-card__old-price {
+    font-size: 0.65rem;
+}
+
+
+/* Cart Button */
+
+.bookshelf__track .product-card__cart {
+    width: 32px;
+    height: 32px;
+}
+
+.bookshelf__track .product-card__cart svg {
+    width: 17px;
+    height: 17px;
+}
