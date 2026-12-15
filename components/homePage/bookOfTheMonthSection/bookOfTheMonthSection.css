@@ -1,0 +1,388 @@
+
+/* =========================================
+   BOOK OF THE MONTH
+========================================= */
+
+.book-month-section {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 650px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 70px 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--color-bg-primary) 0%,
+            rgba(22, 15, 11, 0.85) 8%,
+            rgba(22, 15, 11, 0.35) 22%,
+            transparent 42%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(22, 15, 11, 0.05) 0%,
+            rgba(22, 15, 11, 0.08) 40%,
+            rgba(22, 15, 11, 0.65) 100%
+        ),
+        url("../../../assets/images/book-of-the-month-bg.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
+
+.book-month__container {
+    position: relative;
+    z-index: 1;
+
+    width: min(1240px, 88%);
+    min-height: 510px;
+
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+}
+
+
+/* =========================================
+   BOOK VISUAL
+========================================= */
+
+.book-month__visual {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-month__book-stage {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    /* border: 1px solid white; */
+}
+
+
+/* =========================================
+   BOOK CONTENT
+========================================= */
+
+.book-month__content {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 25px 0 25px 20px;
+}
+
+
+/* Eyebrow */
+
+.book-month__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 25px;
+
+    color: var(--color-primary-light);
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+.book-month__eyebrow::before,
+.book-month__eyebrow::after {
+    content: "";
+
+    width: 35px;
+    height: 1px;
+
+    background: var(--color-primary);
+}
+
+
+/* Main Title */
+
+.book-month__title {
+    margin-bottom: 18px;
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-heading);
+    font-size: clamp(38px, 4vw, 52px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.book-month__title span {
+    display: block;
+
+    color: var(--color-primary-light);
+    font-style: italic;
+}
+
+
+/* Description */
+
+.book-month__description {
+    max-width: 400px;
+
+    margin-bottom: 35px;
+
+    color: var(--color-text-primary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   BOOK INFORMATION
+========================================= */
+
+.book-month__book-info {
+    margin-bottom: 27px;
+}
+
+.book-month__book-title {
+    margin-bottom: 6px;
+
+    color: var(--color-text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.book-month__author {
+    color: var(--color-text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   BOOK META
+========================================= */
+
+.book-month__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    margin-bottom: 35px;
+}
+
+.book-month__meta-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--color-text-primary);
+    font-size: 11px;
+}
+
+.book-month__star {
+    color: var(--color-primary);
+    font-size: 17px;
+}
+
+
+/* =========================================
+   BOTTOM ACTIONS
+========================================= */
+
+.book-month__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* Start Reading */
+
+.book-month__button {
+    min-width: 180px;
+    height: 48px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 0 22px;
+
+    background: transparent;
+
+    border: 1px solid var(--color-primary);
+    border-radius: 30px;
+
+    color: var(--color-primary-light);
+
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.book-month__button:hover {
+    background: var(--color-primary);
+    color: var(--color-bg-primary);
+
+    transform: translateY(-3px);
+}
+
+.book-month__button span {
+    font-size: 17px;
+}
+
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.book-month__countdown {
+    min-width: 230px;
+
+    padding: 16px 18px;
+
+    text-align: center;
+
+    background: rgba(15, 10, 7, 0.78);
+
+    border: 1px solid rgba(201, 161, 91, 0.45);
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.book-month__countdown-title {
+    display: block;
+
+    margin-bottom: 12px;
+
+    color: var(--color-primary-light);
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.book-month__timer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    color: var(--color-primary-light);
+}
+
+.book-month__time-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.book-month__time-unit span {
+    color: var(--color-text-primary);
+
+    font-family: var(--font-heading);
+    font-size: 25px;
+}
+
+.book-month__time-unit small {
+    color: var(--color-text-secondary);
+
+    font-size: 8px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .book-month__container {
+        grid-template-columns: 1fr 1fr;
+        width: 92%;
+    }
+
+    .book-month__bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .book-month-section {
+        min-height: auto;
+        padding: 60px 0;
+
+        background-position: 35% center;
+    }
+
+    .book-month__container {
+        grid-template-columns: 1fr;
+    }
+
+    .book-month__visual {
+        min-height: 280px;
+    }
+
+    .book-month__book-stage {
+        min-height: 280px;
+    }
+
+    .book-month__content {
+        max-width: 100%;
+        padding: 25px 0;
+    }
+
+    .book-month__title {
+        font-size: 40px;
+    }
+
+    .book-month__bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .book-month__countdown {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+}
