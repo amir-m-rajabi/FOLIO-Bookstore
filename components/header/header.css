@@ -51,27 +51,26 @@
 .logo {
     display: flex;
     align-items: center;
-    gap: 5px;
-
     flex-shrink: 0;
+    text-decoration: none;
 }
 
 .logo__icon {
-    font-family: var(--font-heading);
-    font-size: 3rem;
-    font-weight: 600;
-
-    color: var(--color-primary-light);
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    flex-shrink: 0;
+    margin-right: -2.5rem;
+    margin-left: -2.5rem;
 }
 
 .logo__text {
     font-family: var(--font-heading);
-    font-size: 2rem;
+    font-size: 30px;
     font-weight: 600;
-
-    letter-spacing: 0.12em;
-
     color: var(--color-text-primary);
+    letter-spacing: 1px;
+    line-height: 1;
 }
 
 

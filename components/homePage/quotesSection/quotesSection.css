@@ -1,0 +1,350 @@
+
+/* ==============================
+   QUOTES SECTION
+================================= */
+
+.quotes-section {
+    position: relative;
+    width: 100%;
+    padding: 120px 0 65px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--color-bg-primary) 0%,
+            rgba(22, 15, 11, 0.35) 15%,
+            rgba(22, 15, 11, 0.25) 65%,
+            var(--color-bg-primary) 100%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(22, 15, 11, 0.45) 0%,
+            rgba(22, 15, 11, 0.65) 50%,
+            rgba(22, 15, 11, 0.45) 100%
+        ),
+        url("../../../assets/images/QuotesSection_bg.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.quotes__container {
+    position: relative;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+
+/* ==============================
+   HEADING
+================================= */
+
+.quotes__heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 65px;
+}
+
+.quotes__eyebrow {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: var(--color-primary-light);
+    white-space: nowrap;
+}
+
+.quotes__heading-line {
+    width: 55px;
+    height: 1px;
+    background: rgba(229, 197, 138, 0.55);
+}
+
+
+/* ==============================
+   QUOTE SLIDER
+================================= */
+
+.quotes__slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 270px;
+}
+
+.quotes__content {
+    width: 100%;
+    max-width: 900px;
+    text-align: center;
+}
+
+
+/* ==============================
+   QUOTE TEXT
+================================= */
+
+.quotes__text {
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--color-text-primary);
+}
+
+.quotes__text span {
+    color: var(--color-primary-light);
+}
+
+
+/* ==============================
+   AUTHOR
+================================= */
+
+.quotes__author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 35px;
+}
+
+.quotes__author-name {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    color: var(--color-text-primary);
+}
+
+.quotes__book-name {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
+
+/* ==============================
+   NAVIGATION ARROWS
+================================= */
+
+.quotes__arrow {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(201, 161, 91, 0.45);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-primary-light);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.quotes__arrow span {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.quotes__arrow:hover {
+    background: rgba(201, 161, 91, 0.12);
+    border-color: var(--color-primary-light);
+}
+
+.quotes__arrow--prev {
+    left: 0;
+}
+
+.quotes__arrow--next {
+    right: 0;
+}
+
+.quotes__arrow--prev:hover {
+    transform: translate(-3px, -50%);
+}
+
+.quotes__arrow--next:hover {
+    transform: translate(3px, -50%);
+}
+
+
+/* ==============================
+   PAGINATION
+================================= */
+
+.quotes__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 45px;
+}
+
+.quotes__dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease;
+}
+
+.quotes__dot.active {
+    background: var(--color-primary-light);
+    border-color: var(--color-primary-light);
+    transform: scale(1.15);
+}
+
+
+/* ==============================
+   BOTTOM DECORATION
+================================= */
+
+.quotes__decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 85px;
+}
+
+.quotes__decoration-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(201, 161, 91, 0.55)
+    );
+}
+
+.quotes__decoration-line:last-child {
+    transform: rotate(180deg);
+}
+
+.quotes__book-icon {
+    width: 42px;
+    height: 42px;
+    color: var(--color-primary-light);
+}
+
+.quotes__book-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ==============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+
+    .quotes__content {
+        max-width: 650px;
+        padding: 0 55px;
+    }
+
+    .quotes__arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .quotes__text {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .quotes-section {
+        padding: 75px 0 40px;
+    }
+
+    .quotes__heading {
+        gap: 12px;
+        margin-bottom: 45px;
+    }
+
+    .quotes__eyebrow {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .quotes__heading-line {
+        width: 25px;
+    }
+
+    .quotes__slider {
+        min-height: 300px;
+    }
+
+    .quotes__content {
+        padding: 0 5px;
+    }
+
+    .quotes__text {
+        font-size: 29px;
+        line-height: 1.4;
+    }
+
+    .quotes__author {
+        margin-top: 25px;
+    }
+
+    .quotes__author-name {
+        font-size: 20px;
+    }
+
+    .quotes__book-name {
+        font-size: 16px;
+    }
+
+    .quotes__arrow {
+        top: auto;
+        bottom: -55px;
+        width: 36px;
+        height: 36px;
+        transform: none;
+    }
+
+    .quotes__arrow--prev {
+        left: calc(50% - 48px);
+    }
+
+    .quotes__arrow--next {
+        right: calc(50% - 48px);
+    }
+
+    .quotes__arrow--prev:hover,
+    .quotes__arrow--next:hover {
+        transform: none;
+    }
+
+    .quotes__pagination {
+        margin-top: 75px;
+    }
+
+    .quotes__decoration {
+        margin-top: 55px;
+    }
+
+}

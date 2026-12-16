@@ -4,7 +4,7 @@ export function renderHeader() {
 
             <!-- Logo -->
             <a href="index.html" class="logo" aria-label="FOLIO Home">
-                <span class="logo__icon">F</span>
+                <img class='logo__icon' src="./assets/images/Logo.webp" alt="Logo">
                 <span class="logo__text">OLIO</span>
             </a>
 
