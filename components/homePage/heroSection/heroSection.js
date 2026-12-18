@@ -1,5 +1,5 @@
-export function renderHeroSection(){
-    return `
+export function renderHeroSection() {
+  return `
     
     <!-- Future Three.js Scene -->
         <div class="hero__scene" aria-hidden="true">
@@ -35,11 +35,11 @@ export function renderHeroSection(){
           </div>
         </div>
 
-        <a href="#next-section" class="hero__scroll">
+        <a href="#bookshelf" class="hero__scroll">
           <span class="hero__scroll-icon">↓</span>
 
           <span>Scroll to explore</span>
         </a>
     
-    `
+    `;
 }

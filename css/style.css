@@ -3,110 +3,105 @@
 ========================= */
 
 :root {
+  /* Colors */
 
-    /* Colors */
+  --color-bg-primary: #160f0b;
+  --color-bg-secondary: #211710;
+  --color-surface: #302219;
 
-    --color-bg-primary: #160F0B;
-    --color-bg-secondary: #211710;
-    --color-surface: #302219;
+  --color-primary: #c9a15b;
+  --color-primary-light: #e5c58a;
 
-    --color-primary: #C9A15B;
-    --color-primary-light: #E5C58A;
+  --color-text-primary: #f5ebdd;
+  --color-text-secondary: #b8a995;
 
-    --color-text-primary: #F5EBDD;
-    --color-text-secondary: #B8A995;
+  --color-border: rgba(229, 197, 138, 0.25);
 
-    --color-border: rgba(229, 197, 138, 0.25);
+  /* Typography */
 
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
 
-    /* Typography */
+  /* Font Sizes */
 
-    --font-heading: "Cormorant Garamond", serif;
-    --font-body: "DM Sans", sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
 
+  --text-hero: clamp(4rem, 6vw, 6rem);
 
-    /* Font Sizes */
+  /* Spacing */
 
-    --text-xs: 0.75rem;
-    --text-sm: 0.875rem;
-    --text-base: 1rem;
-    --text-lg: 1.125rem;
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
 
-    --text-hero: clamp(4rem, 6vw, 6rem);
+  /* Layout */
 
+  --container-width: 1440px;
+  --container-padding: clamp(24px, 5.7vw, 88px);
 
-    /* Spacing */
+  /* Transitions */
 
-    --space-xs: 0.5rem;
-    --space-sm: 1rem;
-    --space-md: 1.5rem;
-    --space-lg: 2rem;
-    --space-xl: 3rem;
-
-
-    /* Layout */
-
-    --container-width: 1440px;
-    --container-padding: clamp(24px, 5.7vw, 88px);
-
-
-    /* Transitions */
-
-    --transition-fast: 200ms ease;
-    --transition-normal: 350ms ease;
-
+  --transition-fast: 200ms ease;
+  --transition-normal: 350ms ease;
 }
-
 
 /* =========================
    RESET & BASE
 ========================= */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--font-body);
-    background-color: var(--color-bg-primary);
-    color: var(--color-text-primary);
+  font-family: var(--font-body);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
 }
 
 a {
-    color: inherit;
-    text-decoration: none;
+  color: inherit;
+  text-decoration: none;
 }
 
 button {
-    font: inherit;
-    color: inherit;
-    border: none;
-    cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: none;
+  cursor: pointer;
 }
 
 ul {
-    list-style: none;
+  list-style: none;
 }
 
 img {
-    max-width: 100%;
-    display: block;
+  max-width: 100%;
+  display: block;
 }
-
 
 /* =========================
    REUSABLE LAYOUT
 ========================= */
 
 .container {
-    width: 100%;
-    max-width: var(--container-width);
-    margin-inline: auto;
-    padding-inline: var(--container-padding);
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.bookshelf-section {
+  scroll-margin-top: -160px;
 }

@@ -4,7 +4,7 @@ import { renderGenresSection , initGenreCarousel } from "../components/homePage/
 import { renderBookshelfSection , initBookshelfCarousel } from "../components/homePage/bookshelfSection/bookshelfSection.js"
 import { renderBookOfTheMonthSection } from "../components/homePage/bookOfTheMonthSection/bookOfTheMonthSection.js"
 import { renderJournalSection } from "../components/homePage/journalSection/journalSection.js"
-import { renderQuotesSection } from "../components/homePage/quotesSection/quotesSection.js"
+import { renderQuotesSection , initQuotesSlider } from "../components/homePage/quotesSection/quotesSection.js"
 import { renderFooter } from "../components/footer/footer.js"
 
 const headerRoot = document.querySelector('.header')
@@ -27,3 +27,4 @@ footerRoot.innerHTML = renderFooter()
 
 initGenreCarousel();
 initBookshelfCarousel();
+initQuotesSlider();

@@ -3,359 +3,357 @@
 ================================= */
 
 .journal-section {
-    position: relative;
-    width: 100%;
-    padding: 80px 0;
-    background: var(--color-bg-primary);
+  position: relative;
+  width: 100%;
+  padding: 80px 0;
+  background: var(--color-bg-primary);
 }
 
 .journal__container {
-    width: 100%;
-    max-width: var(--container-width);
-    margin: 0 auto;
-    padding: 0 var(--container-padding);
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
 }
-
 
 /* ==============================
    SECTION HEADER
 ================================= */
 
 .journal__header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 32px;
 }
 
 .journal__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
 .journal__eyebrow span:first-child {
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 3px;
-    color: var(--color-primary-light);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--color-primary-light);
 }
 
 .journal__eyebrow-line {
-    width: 55px;
-    height: 1px;
-    background: rgba(229, 197, 138, 0.4);
+  width: 55px;
+  height: 1px;
+  background: rgba(229, 197, 138, 0.4);
 }
 
 .journal__title {
-    font-family: var(--font-heading);
-    font-size: clamp(32px, 3.2vw, 46px);
-    font-weight: 500;
-    line-height: 1.15;
-    color: var(--color-text-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 3.2vw, 46px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text-primary);
 }
 
 .journal__title span {
-    font-style: italic;
-    color: var(--color-primary-light);
+  font-style: italic;
+  color: var(--color-primary-light);
 }
 
 .journal__description {
-    margin-top: 10px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    color: var(--color-text-secondary);
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--color-text-secondary);
 }
 
 .journal__view-all {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin-bottom: 6px;
-    font-family: var(--font-body);
-    font-size: 12px;
-    color: var(--color-primary-light);
-    text-decoration: none;
-    transition: gap 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--color-primary-light);
+  text-decoration: none;
+  transition: gap 0.3s ease;
 }
 
 .journal__view-all:hover {
-    gap: 14px;
+  gap: 14px;
 }
 
 .journal__view-all span {
-    font-size: 18px;
+  font-size: 18px;
 }
-
 
 /* ==============================
    ARTICLES GRID
 ================================= */
 
 .journal__grid {
-    display: grid;
-    grid-template-columns: 1.18fr 0.92fr;
-    gap: 16px;
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 16px;
 }
 
 .journal__secondary {
-    display: grid;
-    grid-template-rows: repeat(2, 1fr);
-    gap: 16px;
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 16px;
 }
-
 
 /* ==============================
    ARTICLE CARDS
 ================================= */
 
 .journal-card {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(201, 161, 91, 0.22);
-    border-radius: 12px;
-    background: var(--color-bg-secondary);
-    transition:
-        border-color 0.35s ease,
-        transform 0.35s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(201, 161, 91, 0.22);
+  border-radius: 12px;
+  background: var(--color-bg-secondary);
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease;
 }
 
 .journal-card:hover {
-    border-color: rgba(229, 197, 138, 0.5);
-    transform: translateY(-3px);
+  border-color: rgba(229, 197, 138, 0.5);
+  transform: translateY(-3px);
 }
 
 .journal-card__image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.7s ease;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
 }
 
 .journal-card:hover .journal-card__image {
-    transform: scale(1.04);
+  transform: scale(1.04);
 }
 
 .journal-card__content {
-    position: absolute;
-    z-index: 2;
+  position: absolute;
+  z-index: 2;
 }
-
 
 /* ==============================
    FEATURED ARTICLE
 ================================= */
 
 .journal-card--featured {
-    min-height: 390px;
+  min-height: 390px;
 }
 
 .journal-card--featured::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(22, 15, 11, 0.9) 0%,
-        rgba(22, 15, 11, 0.65) 38%,
-        rgba(22, 15, 11, 0.05) 100%
-    );
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(22, 15, 11, 0.9) 0%,
+    rgba(22, 15, 11, 0.65) 38%,
+    rgba(22, 15, 11, 0.05) 100%
+  );
+  pointer-events: none;
 }
 
 .journal-card--featured .journal-card__content {
-    left: 24px;
-    bottom: 24px;
-    max-width: 290px;
+  left: 24px;
+  bottom: 24px;
+  max-width: 290px;
 }
 
 .journal-card__category {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 4px;
-    background: rgba(201, 161, 91, 0.2);
-    font-family: var(--font-body);
-    font-size: 10px;
-    font-weight: 500;
-    color: var(--color-primary-light);
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 4px;
+  background: rgba(201, 161, 91, 0.2);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--color-primary-light);
 }
 
 .journal-card__title {
-    margin-top: 12px;
-    font-family: var(--font-heading);
-    font-size: 27px;
-    font-weight: 500;
-    line-height: 1.15;
-    color: var(--color-text-primary);
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-text-primary);
 }
 
 .journal-card__description {
-    margin-top: 10px;
-    font-family: var(--font-body);
-    font-size: 12px;
-    line-height: 1.6;
-    color: var(--color-text-secondary);
+  margin-top: 10px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
 }
 
 .journal-card__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 15px;
-    font-family: var(--font-body);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--color-primary-light);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-primary-light);
+  transition: all 250ms ease-in-out;
+  text-decoration: none;
+}
+.journal-card__link:hover {
+  transform: translateX(3px);
 }
 
-.journal-card__link span {
-    font-size: 17px;
-    text-decoration: none;
+.journal-card__link-text {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
+.journal-card__arrow {
+  font-size: 17px;
+}
 
 /* ==============================
    SECONDARY ARTICLES
 ================================= */
 
 .journal-card--secondary {
-    display: grid;
-    grid-template-columns: 42% 58%;
-    min-height: 187px;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 187px;
 }
 
 .journal-card--secondary .journal-card__image {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 42%;
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 42%;
 }
 
 .journal-card--secondary::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(22, 15, 11, 0.05) 30%,
-        rgba(22, 15, 11, 0.88) 45%,
-        rgba(22, 15, 11, 0.96) 100%
-    );
-    pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(22, 15, 11, 0.05) 30%,
+    rgba(22, 15, 11, 0.88) 45%,
+    rgba(22, 15, 11, 0.96) 100%
+  );
+  pointer-events: none;
 }
 
 .journal-card--secondary .journal-card__content {
-    right: 12px;
-    top: 50%;
-    width: 47%;
-    transform: translateY(-50%);
+  right: 12px;
+  top: 50%;
+  width: 47%;
+  transform: translateY(-50%);
 }
 
 .journal-card--secondary .journal-card__title {
-    margin-top: 10px;
-    font-size: 21px;
+  margin-top: 10px;
+  font-size: 21px;
 }
 
 .journal-card--secondary .journal-card__link {
-    margin-top: 12px;
+  margin-top: 12px;
 }
-
 
 /* ==============================
    RESPONSIVE
 ================================= */
 
 @media (max-width: 900px) {
+  .journal__grid {
+    grid-template-columns: 1fr;
+  }
 
-    .journal__grid {
-        grid-template-columns: 1fr;
-    }
+  .journal-card--featured {
+    min-height: 380px;
+  }
 
-    .journal-card--featured {
-        min-height: 380px;
-    }
+  .journal__secondary {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr;
+  }
 
-    .journal__secondary {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: 1fr;
-    }
+  .journal-card--secondary {
+    min-height: 260px;
+    display: block;
+  }
 
-    .journal-card--secondary {
-        min-height: 260px;
-        display: block;
-    }
+  .journal-card--secondary .journal-card__image {
+    width: 100%;
+    height: 100%;
+  }
 
-    .journal-card--secondary .journal-card__image {
-        width: 100%;
-        height: 100%;
-    }
+  .journal-card--secondary::after {
+    background: linear-gradient(
+      to top,
+      rgba(22, 15, 11, 0.95) 0%,
+      rgba(22, 15, 11, 0.4) 65%,
+      transparent 100%
+    );
+  }
 
-    .journal-card--secondary::after {
-        background: linear-gradient(
-            to top,
-            rgba(22, 15, 11, 0.95) 0%,
-            rgba(22, 15, 11, 0.4) 65%,
-            transparent 100%
-        );
-    }
-
-    .journal-card--secondary .journal-card__content {
-        left: 18px;
-        right: 12px;
-        bottom: 18px;
-        top: auto;
-        width: auto;
-        transform: none;
-    }
-
+  .journal-card--secondary .journal-card__content {
+    left: 18px;
+    right: 12px;
+    bottom: 18px;
+    top: auto;
+    width: auto;
+    transform: none;
+  }
 }
 
 @media (max-width: 600px) {
+  .journal-section {
+    padding: 75px 0;
+  }
 
-    .journal-section {
-        padding: 75px 0;
-    }
+  .journal__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
 
-    .journal__header {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 20px;
-    }
+  .journal__title {
+    font-size: 34px;
+  }
 
-    .journal__title {
-        font-size: 34px;
-    }
+  .journal__description {
+    max-width: 320px;
+    line-height: 1.6;
+  }
 
-    .journal__description {
-        max-width: 320px;
-        line-height: 1.6;
-    }
+  .journal-card--featured {
+    min-height: 350px;
+  }
 
-    .journal-card--featured {
-        min-height: 350px;
-    }
+  .journal-card--featured .journal-card__content {
+    left: 18px;
+    bottom: 20px;
+    right: 18px;
+  }
 
-    .journal-card--featured .journal-card__content {
-        left: 18px;
-        bottom: 20px;
-        right: 18px;
-    }
+  .journal-card__title {
+    font-size: 24px;
+  }
 
-    .journal-card__title {
-        font-size: 24px;
-    }
+  .journal__secondary {
+    grid-template-columns: 1fr;
+  }
 
-    .journal__secondary {
-        grid-template-columns: 1fr;
-    }
-
-    .journal-card--secondary {
-        min-height: 190px;
-    }
-
+  .journal-card--secondary {
+    min-height: 190px;
+  }
 }

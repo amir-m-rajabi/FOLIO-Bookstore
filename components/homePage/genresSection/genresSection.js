@@ -1,8 +1,7 @@
-import { genres } from "../../../data/genres.js"
+import { genres } from "../../../data/genres.js";
 
 function renderGenreCard(genre) {
-
-    return `
+  return `
         <a
             href="shop.html?genre=${genre.slug}"
             class="genre-card"
@@ -28,12 +27,9 @@ function renderGenreCard(genre) {
 }
 
 export function renderGenresSection() {
+  const genresHTML = genres.map((genre) => renderGenreCard(genre)).join("");
 
-    const genresHTML = genres
-        .map(genre => renderGenreCard(genre))
-        .join("");
-
-    return `
+  return `
 
         <div class="container">
 
@@ -92,254 +88,226 @@ export function renderGenresSection() {
 }
 
 export function initGenreCarousel() {
+  const carousel = document.querySelector(".genres__carousel");
+  const track = document.querySelector(".genres__track");
 
-    const carousel = document.querySelector(".genres__carousel");
-    const track = document.querySelector(".genres__track");
+  const prevButton = document.querySelector(".genres__arrow--prev");
+  const nextButton = document.querySelector(".genres__arrow--next");
 
-    const prevButton = document.querySelector(".genres__arrow--prev");
-    const nextButton = document.querySelector(".genres__arrow--next");
+  if (!carousel || !track || !prevButton || !nextButton) {
+    return;
+  }
 
-    if (!carousel || !track || !prevButton || !nextButton) {
-        return;
-    }
+  if (track.dataset.initialized === "true") {
+    return;
+  }
 
+  track.dataset.initialized = "true";
 
-    /* ================================
+  /* ================================
+       SETTINGS
+    ================================ */
+
+  const AUTOPLAY_DELAY = 2000; // Change to 10000 for 10 seconds
+
+  /* ================================
        INFINITE CAROUSEL SETUP
     ================================ */
 
-    const originalCards = Array.from(track.children);
+  const originalCards = Array.from(track.children);
+  const totalCards = originalCards.length;
 
-    const totalCards = originalCards.length;
+  if (totalCards === 0) return;
 
-    if (totalCards === 0) return;
+  const createClones = () => {
+    const fragment = document.createDocumentFragment();
 
+    originalCards.forEach((card) => {
+      fragment.appendChild(card.cloneNode(true));
+    });
 
-    // Create duplicate cards
+    return fragment;
+  };
 
-    const createClones = () => {
+  track.prepend(createClones());
+  track.append(createClones());
 
-        const fragment = document.createDocumentFragment();
-
-        originalCards.forEach(card => {
-
-            const clone = card.cloneNode(true);
-
-            fragment.appendChild(clone);
-
-        });
-
-        return fragment;
-
-    };
-
-
-    // Add clones before and after original cards
-
-    track.prepend(createClones());
-
-    track.append(createClones());
-
-
-    /* ================================
-       CALCULATE GROUP WIDTH
+  /* ================================
+       INITIAL POSITION
     ================================ */
 
-    let groupWidth = 0;
+  let groupWidth = 0;
+  let autoplayTimer = null;
 
-    const setInitialPosition = () => {
+  const setInitialPosition = () => {
+    const firstCard = track.children[0];
+    const firstOriginalCard = track.children[totalCards];
 
-        const firstCard = track.children[0];
+    groupWidth = firstOriginalCard.offsetLeft - firstCard.offsetLeft;
 
-        const firstOriginalCard = track.children[totalCards];
+    track.style.scrollBehavior = "auto";
+    track.scrollLeft = groupWidth;
+  };
 
-        groupWidth =
-            firstOriginalCard.offsetLeft - firstCard.offsetLeft;
+  setInitialPosition();
 
-        track.style.scrollBehavior = "auto";
-
-        track.scrollLeft = groupWidth;
-
-        requestAnimationFrame(() => {
-
-            track.style.scrollBehavior = "smooth";
-
-        });
-
-    };
-
-
-    setInitialPosition();
-
-
-    /* ================================
+  /* ================================
        INFINITE LOOP
     ================================ */
 
-    const checkInfiniteLoop = () => {
+  const checkInfiniteLoop = () => {
+    if (!groupWidth) return;
 
-        if (!groupWidth) return;
+    if (track.scrollLeft <= groupWidth * 0.5) {
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft += groupWidth;
+    } else if (track.scrollLeft >= groupWidth * 1.5) {
+      track.style.scrollBehavior = "auto";
+      track.scrollLeft -= groupWidth;
+    }
+  };
 
+  track.addEventListener("scroll", checkInfiniteLoop);
 
-        if (track.scrollLeft <= groupWidth * 0.5) {
+  /* ================================
+       CARD MOVEMENT
+    ================================ */
 
-            track.style.scrollBehavior = "auto";
+  const getScrollAmount = () => {
+    const card = track.querySelector(".genre-card");
 
-            track.scrollLeft += groupWidth;
+    const cardWidth = card.getBoundingClientRect().width;
+    const gap = parseFloat(getComputedStyle(track).gap) || 0;
 
-        }
+    return cardWidth + gap;
+  };
 
-        else if (track.scrollLeft >= groupWidth * 1.5) {
+  const moveNext = () => {
+    track.scrollBy({
+      left: getScrollAmount(),
+      behavior: "smooth",
+    });
+  };
 
-            track.style.scrollBehavior = "auto";
+  const movePrev = () => {
+    track.scrollBy({
+      left: -getScrollAmount(),
+      behavior: "smooth",
+    });
+  };
 
-            track.scrollLeft -= groupWidth;
-
-        }
-
-    };
-
-
-    track.addEventListener("scroll", checkInfiniteLoop);
-
-
-    /* ================================
+  /* ================================
        NAVIGATION BUTTONS
     ================================ */
 
-    const getScrollAmount = () => {
+  nextButton.addEventListener("click", () => {
+    moveNext();
+    restartAutoplay();
+  });
 
-        const card = track.querySelector(".genre-card");
+  prevButton.addEventListener("click", () => {
+    movePrev();
+    restartAutoplay();
+  });
 
-        const cardWidth = card.getBoundingClientRect().width;
+  /* ================================
+       AUTOPLAY
+    ================================ */
 
-        const gap = parseFloat(getComputedStyle(track).gap) || 0;
+  const stopAutoplay = () => {
+    clearTimeout(autoplayTimer);
+    autoplayTimer = null;
+  };
 
-        return cardWidth + gap;
+  const startAutoplay = () => {
+    stopAutoplay();
 
-    };
+    if (totalCards < 2) return;
 
+    autoplayTimer = setTimeout(() => {
+      moveNext();
+      startAutoplay();
+    }, AUTOPLAY_DELAY);
+  };
 
-    nextButton.addEventListener("click", () => {
+  const restartAutoplay = () => {
+    stopAutoplay();
+    startAutoplay();
+  };
 
-        track.scrollBy({
+  startAutoplay();
 
-            left: getScrollAmount(),
-
-            behavior: "smooth"
-
-        });
-
-    });
-
-
-    prevButton.addEventListener("click", () => {
-
-        track.scrollBy({
-
-            left: -getScrollAmount(),
-
-            behavior: "smooth"
-
-        });
-
-    });
-
-
-    /* ================================
+  /* ================================
        DRAG WITH MOUSE
     ================================ */
 
-    let isDragging = false;
+  let isDragging = false;
+  let startX = 0;
+  let startScrollLeft = 0;
+  let hasDragged = false;
 
-    let startX = 0;
+  track.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) {
+      return;
+    }
 
-    let startScrollLeft = 0;
+    isDragging = true;
+    hasDragged = false;
 
-    let hasDragged = false;
+    startX = event.clientX;
+    startScrollLeft = track.scrollLeft;
 
+    track.style.scrollBehavior = "auto";
 
-    track.addEventListener("pointerdown", event => {
+    track.setPointerCapture(event.pointerId);
 
-        if (event.pointerType !== "mouse" || event.button !== 0) {
-            return;
-        }
+    stopAutoplay();
+  });
 
-        isDragging = true;
+  track.addEventListener("pointermove", (event) => {
+    if (!isDragging) return;
+
+    const distance = event.clientX - startX;
+
+    if (Math.abs(distance) > 5) {
+      hasDragged = true;
+    }
+
+    track.scrollLeft = startScrollLeft - distance;
+  });
+
+  const stopDragging = () => {
+    if (!isDragging) return;
+
+    isDragging = false;
+
+    track.style.scrollBehavior = "smooth";
+
+    restartAutoplay();
+  };
+
+  track.addEventListener("pointerup", stopDragging);
+  track.addEventListener("pointercancel", stopDragging);
+  track.addEventListener("lostpointercapture", stopDragging);
+
+  track.addEventListener(
+    "click",
+    (event) => {
+      if (hasDragged) {
+        event.preventDefault();
+        event.stopPropagation();
 
         hasDragged = false;
+      }
+    },
+    true,
+  );
 
-        startX = event.clientX;
-
-        startScrollLeft = track.scrollLeft;
-
-        track.style.scrollBehavior = "auto";
-
-        track.setPointerCapture(event.pointerId);
-
-    });
-
-
-    track.addEventListener("pointermove", event => {
-
-        if (!isDragging) return;
-
-        const distance = event.clientX - startX;
-
-        if (Math.abs(distance) > 5) {
-
-            hasDragged = true;
-
-        }
-
-        track.scrollLeft = startScrollLeft - distance;
-
-    });
-
-
-    const stopDragging = () => {
-
-        if (!isDragging) return;
-
-        isDragging = false;
-
-        track.style.scrollBehavior = "smooth";
-
-    };
-
-
-    track.addEventListener("pointerup", stopDragging);
-
-    track.addEventListener("pointercancel", stopDragging);
-
-    track.addEventListener("lostpointercapture", stopDragging);
-
-
-    // Prevent accidental link clicks after dragging
-
-    track.addEventListener("click", event => {
-
-        if (hasDragged) {
-
-            event.preventDefault();
-
-            event.stopPropagation();
-
-            hasDragged = false;
-
-        }
-
-    }, true);
-
-
-    /* ================================
+  /* ================================
        RESPONSIVE
     ================================ */
 
-    window.addEventListener("resize", () => {
-
-        setInitialPosition();
-
-    });
-
+  window.addEventListener("resize", () => {
+    setInitialPosition();
+  });
 }

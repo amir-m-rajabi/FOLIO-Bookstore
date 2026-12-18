@@ -1,5 +1,5 @@
-export const renderBookOfTheMonthSection = () =>{
-    return `
+export const renderBookOfTheMonthSection = () => {
+  return `
 
         <div class="book-month__container">
           <!-- Book Visual -->
@@ -49,10 +49,6 @@ export const renderBookOfTheMonthSection = () =>{
 
             <!-- Actions -->
             <div class="book-month__bottom">
-              <button class="book-month__button">
-                Start Reading
-                <span>→</span>
-              </button>
 
               <div class="book-month__countdown">
                 <span class="book-month__countdown-title"> NEXT BOOK IN </span>
@@ -89,5 +85,5 @@ export const renderBookOfTheMonthSection = () =>{
           </div>
         </div>
 
-    `
-}
+    `;
+};
