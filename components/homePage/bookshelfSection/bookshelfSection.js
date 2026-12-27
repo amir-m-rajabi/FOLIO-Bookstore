@@ -1,182 +1,108 @@
-import {products} from "../../../data/products.js";
-
-const HEART_ICON = `
-    <svg viewBox="0 0 24 24" fill="none">
-        <path
-            d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"
-        />
-    </svg>
-`;
-
-const CART_ICON = `
-    <svg viewBox="0 0 24 24" fill="none">
-        <path
-            d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"
-        />
-        <circle cx="10" cy="20" r="1" />
-        <circle cx="18" cy="20" r="1" />
-    </svg>
-`;
+import { products } from "../../../data/products.js";
+import { createProductCard } from "../../productCard/productCard.js";
 
 
 // ==========================================
-// FORMAT HELPERS
+// CART STATE
 // ==========================================
 
-const formatPrice = (price) => {
-    return `$${Number(price).toFixed(2)}`;
-};
-
-
-const formatReviews = (count) => {
-    if (count >= 1000) {
-        return `(${(count / 1000).toFixed(1)}k)`;
-    }
-
-    return `(${count})`;
-};
+const cartState = new Map();
 
 
 // ==========================================
-// PRODUCT HELPERS
+// UPDATE PRODUCT CARDS
 // ==========================================
 
-function getProductBadge(product) {
-    const collections = product.collections || [];
+function updateProductCards(productId, quantity) {
 
-    if (collections.includes("best-sellers")) {
-        return "Best Seller";
-    }
+    const bookshelfRoot = document.querySelector(".bookshelf-section");
 
-    if (collections.includes("new-arrivals")) {
-        return "New Arrival";
-    }
+    const productCards = bookshelfRoot.querySelectorAll(
+        ".product-card"
+    );
 
-    if (collections.includes("featured")) {
-        return "Featured";
-    }
+    productCards.forEach((card) => {
 
-    return "";
+        if (card.dataset.productId !== productId) return;
+
+        const cartControl = card.querySelector(
+            ".product-card__cart-control"
+        );
+
+        const quantityValue = card.querySelector(
+            ".product-card__quantity-value"
+        );
+
+        cartControl.classList.toggle("is-active", quantity > 0);
+
+        quantityValue.textContent = quantity;
+    });
 }
 
 
 // ==========================================
-// PRODUCT CARD
+// INITIALIZE BOOKSHELF CART
 // ==========================================
 
-const createProductCard = (product) => {
+export function initBookshelfCart() {
 
-    const badge = getProductBadge(product);
+    const bookshelfRoot = document.querySelector(".bookshelf-section");
 
-    return `
-        <article
-            class="product-card"
-            data-product-id="${product.id}"
-        >
+    if (!bookshelfRoot) return;
 
-            <div class="product-card__visual">
+    bookshelfRoot.addEventListener("click", (event) => {
 
-                ${
-                    badge
-                        ? `<span class="product-card__badge">${badge}</span>`
-                        : ""
-                }
+        const button = event.target.closest("button");
 
-                <button
-                    class="product-card__wishlist"
-                    type="button"
-                    data-product-id="${product.id}"
-                    aria-label="Add ${product.title} to wishlist"
-                >
-                    ${HEART_ICON}
-                </button>
+        if (!button) return;
 
-                <a
-                    href="product.html?id=${product.id}"
-                    class="product-card__image-link"
-                    draggable="false"
-                >
-                    <img
-                        src="./assets/images/products/${product.slug}.webp"
-                        alt="${product.title} book cover"
-                        class="product-card__image"
-                        loading="lazy"
-                        draggable="false"
-                    />
-                </a>
+        const productCard = button.closest(".product-card");
 
-            </div>
+        if (!productCard) return;
 
+        const productId = productCard.dataset.productId;
 
-            <div class="product-card__content">
+        let quantity = cartState.get(productId) || 0;
 
-                <div class="product-card__details">
+        if (button.classList.contains("product-card__cart")) {
 
-                    <h3 class="product-card__title">
-                        <a href="product.html?id=${product.id}">
-                            ${product.title}
-                        </a>
-                    </h3>
+            quantity = 1;
 
-                    <p class="product-card__author">
-                        ${product.author}
-                    </p>
+        } else if (
+            button.classList.contains(
+                "product-card__quantity-btn--increase"
+            )
+        ) {
 
-                </div>
+            quantity++;
+
+        } else if (
+            button.classList.contains(
+                "product-card__quantity-btn--decrease"
+            )
+        ) {
+
+            quantity--;
+
+        } else {
+
+            return;
+        }
 
 
-                <div class="product-card__rating">
+        if (quantity > 0) {
 
-                    <span class="product-card__star">★</span>
+            cartState.set(productId, quantity);
 
-                    <span class="product-card__score">
-                        ${Number(product.rating).toFixed(1)}
-                    </span>
+        } else {
 
-                    <span class="product-card__reviews">
-                        ${formatReviews(product.reviewCount)}
-                    </span>
+            cartState.delete(productId);
+        }
 
-                </div>
+        updateProductCards(productId, quantity);
 
-
-                <div class="product-card__footer">
-
-                    <div class="product-card__price">
-
-                        <span class="product-card__current-price">
-                            ${formatPrice(product.price)}
-                        </span>
-
-                        ${
-                            product.oldPrice
-                                ? `
-                                    <span class="product-card__old-price">
-                                        ${formatPrice(product.oldPrice)}
-                                    </span>
-                                `
-                                : ""
-                        }
-
-                    </div>
-
-
-                    <button
-                        class="product-card__cart"
-                        type="button"
-                        data-product-id="${product.id}"
-                        aria-label="Add ${product.title} to cart"
-                    >
-                        ${CART_ICON}
-                    </button>
-
-                </div>
-
-            </div>
-
-        </article>
-    `;
-};
+    });
+}
 
 
 // ==========================================
@@ -186,7 +112,7 @@ const createProductCard = (product) => {
 const renderShelfRow = (className, shelfProducts) => {
 
     const cards = shelfProducts
-        .map(createProductCard)
+        .map((product) => createProductCard(product, "./"))
         .join("");
 
     return `
@@ -254,7 +180,7 @@ export const renderBookshelfSection = () => {
                     Discover stories, ideas, and books worth keeping.
                 </p>
 
-                <a href="shop.html" class="bookshelf__link">
+                <a href="pages/shop/shop.html" class="bookshelf__link">
                     Explore All Books <span>↗</span>
                 </a>
 
@@ -337,6 +263,7 @@ const createInfiniteCarousel = (row, direction) => {
 
 
         // Groups on the left side
+
         for (let i = 0; i < copiesPerSide; i++) {
 
             const clone = original.cloneNode(true);
@@ -346,6 +273,7 @@ const createInfiniteCarousel = (row, direction) => {
 
 
         // Groups on the right side
+
         for (let i = 0; i < copiesPerSide; i++) {
 
             const clone = original.cloneNode(true);
@@ -370,21 +298,21 @@ const createInfiniteCarousel = (row, direction) => {
 
     const updatePosition = () => {
 
-    const loopWidth = groupWidth;
+        const loopWidth = groupWidth;
 
-    const minPosition = -(copiesPerSide + 1) * loopWidth;
-    const maxPosition = -(copiesPerSide - 1) * loopWidth;
+        const minPosition = -(copiesPerSide + 1) * loopWidth;
+        const maxPosition = -(copiesPerSide - 1) * loopWidth;
 
-    if (position <= minPosition) {
-        position += loopWidth;
-    }
+        if (position <= minPosition) {
+            position += loopWidth;
+        }
 
-    if (position >= maxPosition) {
-        position -= loopWidth;
-    }
+        if (position >= maxPosition) {
+            position -= loopWidth;
+        }
 
-    track.style.transform = `translate3d(${position}px, 0, 0)`;
-};
+        track.style.transform = `translate3d(${position}px, 0, 0)`;
+    };
 
 
     // --------------------------------------
@@ -472,7 +400,6 @@ const createInfiniteCarousel = (row, direction) => {
             return;
         }
 
-        // Do not start dragging on action buttons
         if (
             event.target.closest("button") ||
             event.target.closest("a")
@@ -557,7 +484,6 @@ const createInfiniteCarousel = (row, direction) => {
 
             updatePosition();
 
-            // Resume automatic movement after manual scrolling
             stopAnimation();
 
             clearTimeout(row.wheelTimeout);
@@ -595,6 +521,7 @@ const createInfiniteCarousel = (row, direction) => {
 
 
     // Initial setup
+
     buildInfiniteTrack();
 };
 

@@ -1,0 +1,184 @@
+/* =========================================
+   SHOP HERO
+========================================= */
+
+.shop-hero {
+    position: relative;
+    width: 100%;
+    min-height: 300px;
+    padding-top: 40px;
+
+    display: flex;
+    align-items: stretch;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(22, 15, 11, 1) 0%,
+            rgba(22, 15, 11, 0.96) 32%,
+            rgba(22, 15, 11, 0.45) 65%,
+            rgba(22, 15, 11, 0.05) 100%
+        ),
+        url("../../../assets/images/HeroSectionLibrary_bg.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.shop-hero::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+
+    height: 120px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-bg-primary)
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   HERO CONTAINER
+========================================= */
+
+.shop-hero__container {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    min-height: 270px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+/* =========================================
+   HERO CONTENT
+========================================= */
+
+.shop-hero__content {
+    max-width: 470px;
+    padding: 65px 0 0;
+}
+
+.shop-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 28px;
+
+    color: var(--color-primary-light);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.shop-hero__eyebrow::before {
+    content: "";
+
+    display: block;
+    width: 40px;
+    height: 1px;
+    flex-shrink: 0;
+
+    background-color: var(--color-primary);
+}
+
+.shop-hero__title {
+    margin-bottom: 10px;
+
+    color: var(--color-text);
+    font-family: var(--font-heading);
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+
+.shop-hero__description {
+    max-width: 400px;
+
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   SHOP BREADCRUMB
+========================================= */
+
+.shop-breadcrumb {
+    width: 100%;
+    padding: 3rem 0 0;
+}
+
+.shop-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    list-style: none;
+}
+
+.shop-breadcrumb__item {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Home Link */
+
+.shop-breadcrumb__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--color-text-muted);
+    font-family: var(--font-body);
+    font-size: 13px;
+
+    transition: color 0.3s ease;
+}
+
+.shop-breadcrumb__link:hover {
+    color: var(--color-primary-light);
+}
+
+.shop-breadcrumb__icon {
+    width: 15px;
+    height: 15px;
+}
+
+
+/* Separator */
+
+.shop-breadcrumb__separator {
+    color: var(--color-text-muted);
+    font-size: 13px;
+}
+
+
+/* Current Page */
+
+.shop-breadcrumb__current {
+    color: var(--color-primary-light);
+    font-family: var(--font-body);
+    font-size: 13px;
+}

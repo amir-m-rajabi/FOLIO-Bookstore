@@ -1,10 +1,10 @@
-export function renderHeader() {
+export function renderHeader(basePath , activePage) {
     return `
         <div class="container header__container">
 
             <!-- Logo -->
-            <a href="index.html" class="logo" aria-label="FOLIO Home">
-                <img class='logo__icon' src="./assets/images/Logo.webp" alt="Logo">
+            <a href="${basePath}index.html" class="logo" aria-label="FOLIO Home">
+                <img class='logo__icon' src="${basePath}assets/images/Logo.webp" alt="Logo">
                 <span class="logo__text">OLIO</span>
             </a>
 
@@ -16,8 +16,8 @@ export function renderHeader() {
 
                     <li class="navigation__item">
                         <a
-                            href="index.html"
-                            class="navigation__link navigation__link--active"
+                            href="${basePath}index.html"
+                            class="navigation__link ${activePage === "home" ? "navigation__link--active" : ""}"
                         >
                             Home
                         </a>
@@ -26,8 +26,8 @@ export function renderHeader() {
 
                     <li class="navigation__item">
                         <a
-                            href="shop.html"
-                            class="navigation__link"
+                            href="${basePath}pages/shop/shop.html"
+                            class="navigation__link ${activePage === "shop" ? "navigation__link--active" : ""}"
                         >
                             Shop
                         </a>
@@ -38,7 +38,7 @@ export function renderHeader() {
                     <li class="navigation__item navigation__item--mega">
 
                         <a
-                            href="shop.html"
+                            href="${basePath}pages/shop/shop.html"
                             class="navigation__link navigation__link--dropdown"
                         >
                             Categories
@@ -63,49 +63,49 @@ export function renderHeader() {
                                     <ul class="mega-menu__list">
 
                                         <li>
-                                            <a href="shop.html?genre=literary-fiction">
+                                            <a href="${basePath}pages/shop/shop.html?genre=literary-fiction">
                                                 Literary Fiction
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=mystery-thriller">
+                                            <a href="${basePath}pages/shop/shop.html?genre=mystery-thriller">
                                                 Mystery & Thriller
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=fantasy">
+                                            <a href="${basePath}pages/shop/shop.html?genre=fantasy">
                                                 Fantasy
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=science-fiction">
+                                            <a href="${basePath}pages/shop/shop.html?genre=science-fiction">
                                                 Science Fiction
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=romance">
+                                            <a href="${basePath}pages/shop/shop.html?genre=romance">
                                                 Romance
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=historical-fiction">
+                                            <a href="${basePath}pages/shop/shop.html?genre=historical-fiction">
                                                 Historical Fiction
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=horror">
+                                            <a href="${basePath}pages/shop/shop.html?genre=horror">
                                                 Horror
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=adventure">
+                                            <a href="${basePath}pages/shop/shop.html?genre=adventure">
                                                 Adventure
                                             </a>
                                         </li>
@@ -125,49 +125,49 @@ export function renderHeader() {
                                     <ul class="mega-menu__list">
 
                                         <li>
-                                            <a href="shop.html?genre=psychology">
+                                            <a href="${basePath}pages/shop/shop.html?genre=psychology">
                                                 Psychology
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=self-help">
+                                            <a href="${basePath}pages/shop/shop.html?genre=self-help">
                                                 Self-Help
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=philosophy">
+                                            <a href="${basePath}pages/shop/shop.html?genre=philosophy">
                                                 Philosophy
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=history">
+                                            <a href="${basePath}pages/shop/shop.html?genre=history">
                                                 History
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=biography-memoir">
+                                            <a href="${basePath}pages/shop/shop.html?genre=biography-memoir">
                                                 Biography & Memoir
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=science">
+                                            <a href="${basePath}pages/shop/shop.html?genre=science">
                                                 Science
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=business-economics">
+                                            <a href="${basePath}pages/shop/shop.html?genre=business-economics">
                                                 Business & Economics
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=politics-society">
+                                            <a href="${basePath}pages/shop/shop.html?genre=politics-society">
                                                 Politics & Society
                                             </a>
                                         </li>
@@ -187,25 +187,25 @@ export function renderHeader() {
                                     <ul class="mega-menu__list">
 
                                         <li>
-                                            <a href="shop.html?genre=language-learning">
+                                            <a href="${basePath}pages/shop/shop.html?genre=language-learning">
                                                 Language Learning
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=computer-science">
+                                            <a href="${basePath}pages/shop/shop.html?genre=computer-science">
                                                 Computer Science
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=mathematics">
+                                            <a href="${basePath}pages/shop/shop.html?genre=mathematics">
                                                 Mathematics
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=academic-reference">
+                                            <a href="${basePath}pages/shop/shop.html?genre=academic-reference">
                                                 Academic & Reference
                                             </a>
                                         </li>
@@ -220,7 +220,7 @@ export function renderHeader() {
                                     <ul class="mega-menu__list">
 
                                         <li>
-                                            <a href="shop.html?genre=young-adult-fiction">
+                                            <a href="${basePath}pages/shop/shop.html?genre=young-adult-fiction">
                                                 Young Adult Fiction
                                             </a>
                                         </li>
@@ -240,19 +240,19 @@ export function renderHeader() {
                                     <ul class="mega-menu__list">
 
                                         <li>
-                                            <a href="shop.html?genre=picture-books">
+                                            <a href="${basePath}pages/shop/shop.html?genre=picture-books">
                                                 Picture Books
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=childrens-fiction">
+                                            <a href="${basePath}pages/shop/shop.html?genre=childrens-fiction">
                                                 Children's Fiction
                                             </a>
                                         </li>
 
                                         <li>
-                                            <a href="shop.html?genre=educational-books">
+                                            <a href="${basePath}pages/shop/shop.html?genre=educational-books">
                                                 Educational Books
                                             </a>
                                         </li>
@@ -271,7 +271,7 @@ export function renderHeader() {
 
                     <li class="navigation__item">
                         <a
-                            href="shop.html?sort=bestselling"
+                            href="${basePath}pages/shop/shop.html?sort=bestselling"
                             class="navigation__link"
                         >
                             Best Sellers
@@ -281,7 +281,7 @@ export function renderHeader() {
 
                     <li class="navigation__item">
                         <a
-                            href="shop.html?sort=newest"
+                            href="${basePath}pages/shop/shop.html?sort=newest"
                             class="navigation__link"
                         >
                             New Arrivals

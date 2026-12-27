@@ -1,4 +1,4 @@
-export function renderFooter(){
+export function renderFooter(basePath){
     return `
     
     <div class="footer__container">
@@ -7,7 +7,7 @@ export function renderFooter(){
           <!-- Brand -->
           <div class="footer__brand">
             <a href="index.html" class="footer__logo">
-              <img src="./assets/icon/FaviconLogo.png" alt="" />
+              <img src="${basePath}assets/icon/FaviconLogo.png" alt="" />
               <span>OLIO</span>
             </a>
 
@@ -68,11 +68,11 @@ export function renderFooter(){
             <h3 class="footer__title">Quick Links</h3>
 
             <ul class="footer__links">
-              <li><a href="index.html">Home</a></li>
-              <li><a href="shop.html">Shop</a></li>
-              <li><a href="#">Categories</a></li>
-              <li><a href="#">Best Sellers</a></li>
-              <li><a href="#">New Arrivals</a></li>
+              <li><a href="${basePath}index.html">Home</a></li>
+              <li><a href="${basePath}pages/shop/shop.html">Shop</a></li>
+              <li><a href="${basePath}pages/shop/shop.html">Categories</a></li>
+              <li><a href="${basePath}pages/shop/shop.html?sort=bestselling">Best Sellers</a></li>
+              <li><a href="${basePath}pages/shop/shop.html?sort=newest">New Arrivals</a></li>
             </ul>
           </div>
 
@@ -129,7 +129,7 @@ export function renderFooter(){
               target="_blank"
               rel="noopener noreferrer"
             >
-              Amir_M_Rajabi
+              Amir-M-Rajabi
             </a>
           </div>
 

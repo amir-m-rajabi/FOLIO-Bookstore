@@ -22,7 +22,7 @@ export function renderHeroSection() {
             </p>
 
             <div class="hero__buttons">
-              <a href="#" class="button button--primary">
+              <a href="pages/shop/shop.html" class="button button--primary">
                 Explore Books
                 <span aria-hidden="true">→</span>
               </a>
