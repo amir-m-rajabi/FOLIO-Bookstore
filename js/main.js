@@ -1,7 +1,8 @@
-import { renderHeader } from "../components/header/header.js"
+import { renderHeader , initHeader } from "../components/header/header.js"
 import { renderHeroSection } from "../components/homePage/heroSection/heroSection.js"
 import { renderGenresSection , initGenreCarousel } from "../components/homePage/genresSection/genresSection.js"
-import { renderBookshelfSection , initBookshelfCarousel , initBookshelfCart } from "../components/homePage/bookshelfSection/bookshelfSection.js"
+import { renderBookshelfSection, initBookshelfCarousel } from "../components/homePage/bookshelfSection/bookshelfSection.js";
+import { initProductCards } from "../components/productCard/productCard.js";
 import { renderBookOfTheMonthSection } from "../components/homePage/bookOfTheMonthSection/bookOfTheMonthSection.js"
 import { renderJournalSection } from "../components/homePage/journalSection/journalSection.js"
 import { renderQuotesSection , initQuotesSlider } from "../components/homePage/quotesSection/quotesSection.js"
@@ -17,6 +18,7 @@ const quotesRoot = document.querySelector('.quotes-section')
 const footerRoot = document.querySelector('.footer')
 
 headerRoot.innerHTML = renderHeader("./","home")
+initHeader(headerRoot);
 heroRoot.innerHTML = renderHeroSection()
 genresRoot.innerHTML = renderGenresSection()
 bookshelfRoot.innerHTML = renderBookshelfSection()
@@ -27,5 +29,6 @@ footerRoot.innerHTML = renderFooter("./")
 
 initGenreCarousel();
 initBookshelfCarousel();
-initBookshelfCart();
 initQuotesSlider();
+
+initProductCards(document);

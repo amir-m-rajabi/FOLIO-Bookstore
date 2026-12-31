@@ -460,6 +460,18 @@
   border-color: var(--color-primary);
 }
 
+.product-summary__wishlist.is-active {
+    color: #e43f30;
+    background: rgba(229, 139, 131, 0.16);
+    border-color: rgba(229, 139, 131, 0.55);
+    box-shadow: 0 0 12px rgba(229, 139, 131, 0.12);
+}
+
+.product-summary__wishlist.is-active svg {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
 /* ================================
    PRODUCT BOOK DETAILS
 ================================ */

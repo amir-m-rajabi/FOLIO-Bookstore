@@ -1,3 +1,7 @@
+import { getState, subscribe } from "../../js/store/store.js";
+import { addToCart, updateCartQuantity } from "../../js/store/cart.js";
+import { toggleWishlist } from "../../js/store/wishlist.js";
+
 const HEART_ICON = `
     <svg viewBox="0 0 24 24" fill="none">
         <path
@@ -46,7 +50,13 @@ const getProductBadge = (product) => {
     return "";
 };
 
+
+// ==========================================
+// CREATE PRODUCT CARD
+// ==========================================
+
 export const createProductCard = (product, basePath) => {
+
     const badge = getProductBadge(product);
 
     return `
@@ -86,6 +96,7 @@ export const createProductCard = (product, basePath) => {
             <div class="product-card__content">
 
                 <div class="product-card__details">
+
                     <h3 class="product-card__title">
                         <a href="${basePath}pages/product/product.html?id=${product.id}">
                             ${product.title}
@@ -95,9 +106,11 @@ export const createProductCard = (product, basePath) => {
                     <p class="product-card__author">
                         ${product.author}
                     </p>
+
                 </div>
 
                 <div class="product-card__rating">
+
                     <span class="product-card__star">★</span>
 
                     <span class="product-card__score">
@@ -107,11 +120,13 @@ export const createProductCard = (product, basePath) => {
                     <span class="product-card__reviews">
                         ${formatReviews(product.reviewCount)}
                     </span>
+
                 </div>
 
                 <div class="product-card__footer">
 
                     <div class="product-card__price">
+
                         <span class="product-card__current-price">
                             ${formatPrice(product.price)}
                         </span>
@@ -125,12 +140,15 @@ export const createProductCard = (product, basePath) => {
                                 `
                                 : ""
                         }
+
                     </div>
 
                     <div
                         class="product-card__cart-control"
                         data-product-id="${product.id}"
+                        data-stock="${product.stock}"
                     >
+
                         ${
                             product.stock > 0
                                 ? `
@@ -143,6 +161,7 @@ export const createProductCard = (product, basePath) => {
                                     </button>
 
                                     <div class="product-card__quantity">
+
                                         <button
                                             class="product-card__quantity-btn product-card__quantity-btn--decrease"
                                             type="button"
@@ -160,6 +179,7 @@ export const createProductCard = (product, basePath) => {
                                         >
                                             +
                                         </button>
+
                                     </div>
                                 `
                                 : `
@@ -168,10 +188,204 @@ export const createProductCard = (product, basePath) => {
                                     </span>
                                 `
                         }
+
                     </div>
 
                 </div>
+
             </div>
+
         </article>
     `;
 };
+
+
+// ==========================================
+// SYNC PRODUCT CARDS WITH STORE
+// ==========================================
+
+export function syncProductCards(root = document) {
+
+    const state = getState();
+
+    const productCards = root.querySelectorAll(".product-card");
+
+    productCards.forEach((card) => {
+
+        const productId = card.dataset.productId;
+
+        const cartControl = card.querySelector(
+            ".product-card__cart-control"
+        );
+
+        const quantityValue = card.querySelector(
+            ".product-card__quantity-value"
+        );
+
+        const wishlistButton = card.querySelector(
+            ".product-card__wishlist"
+        );
+
+        const quantity = state.cart[productId] || 0;
+
+        const isInWishlist = state.wishlist.includes(productId);
+
+
+        // Cart
+
+        if (cartControl) {
+
+            cartControl.classList.toggle(
+                "is-active",
+                quantity > 0
+            );
+
+            if (quantityValue) {
+                quantityValue.textContent = quantity;
+            }
+
+        }
+
+
+        // Wishlist
+
+        if (wishlistButton) {
+
+            wishlistButton.classList.toggle(
+                "is-active",
+                isInWishlist
+            );
+
+            wishlistButton.setAttribute(
+                "aria-label",
+                isInWishlist
+                    ? "Remove from wishlist"
+                    : "Add to wishlist"
+            );
+
+        }
+
+    });
+
+}
+
+
+// ==========================================
+// PRODUCT CARD STATE MANAGEMENT
+// ==========================================
+
+export function initProductCards(root = document) {
+
+
+    // --------------------------------------
+    // INITIAL STATE
+    // --------------------------------------
+
+    syncProductCards(root);
+
+
+    // --------------------------------------
+    // STORE SUBSCRIPTION
+    // --------------------------------------
+
+    const unsubscribe = subscribe(() => {
+
+        syncProductCards(root);
+
+    });
+
+
+    // --------------------------------------
+    // PRODUCT CARD EVENTS
+    // --------------------------------------
+
+    root.addEventListener("click", (event) => {
+
+        const button = event.target.closest("button");
+
+        if (!button || !root.contains(button)) return;
+
+        const productCard = button.closest(".product-card");
+
+        if (!productCard) return;
+
+        const productId = productCard.dataset.productId;
+
+
+        // Wishlist
+
+        if (button.classList.contains("product-card__wishlist")) {
+
+            toggleWishlist(productId);
+
+            return;
+        }
+
+
+        // Cart
+
+        const cartControl = button.closest(
+            ".product-card__cart-control"
+        );
+
+        if (!cartControl) return;
+
+        const stock = Number(cartControl.dataset.stock);
+
+        const currentQuantity = getState().cart[productId] || 0;
+
+        let nextQuantity = currentQuantity;
+
+
+        if (button.classList.contains("product-card__cart")) {
+
+            nextQuantity = 1;
+
+        } else if (
+            button.classList.contains(
+                "product-card__quantity-btn--increase"
+            )
+        ) {
+
+            nextQuantity = Math.min(
+                currentQuantity + 1,
+                stock
+            );
+
+        } else if (
+            button.classList.contains(
+                "product-card__quantity-btn--decrease"
+            )
+        ) {
+
+            nextQuantity = Math.max(
+                currentQuantity - 1,
+                0
+            );
+
+        } else {
+
+            return;
+        }
+
+
+        if (nextQuantity > currentQuantity && currentQuantity === 0) {
+
+            addToCart(productId, nextQuantity);
+
+        } else {
+
+            updateCartQuantity(productId, nextQuantity);
+
+        }
+
+    });
+
+
+    // --------------------------------------
+    // CLEANUP
+    // --------------------------------------
+
+    return unsubscribe;
+
+}

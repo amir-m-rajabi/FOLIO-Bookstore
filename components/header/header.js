@@ -1,3 +1,7 @@
+import { getCartCount } from "../../js/store/cart.js";
+import { getWishlistCount } from "../../js/store/wishlist.js";
+import { subscribe } from "../../js/store/store.js";
+
 export function renderHeader(basePath , activePage) {
     return `
         <div class="container header__container">
@@ -321,7 +325,7 @@ export function renderHeader(basePath , activePage) {
             <div class="header__actions">
 
                 <!-- Wishlist -->
-                <a href="#" class="header__action" aria-label="Wishlist">
+                <a href="${basePath}pages/wishlist/wishlistPage.html" class="header__action" aria-label="Wishlist">
 
                     <svg viewBox="0 0 24 24" fill="none">
                         <path
@@ -335,7 +339,7 @@ export function renderHeader(basePath , activePage) {
 
 
                 <!-- Shopping Cart -->
-                <a href="#" class="header__action" aria-label="Shopping cart">
+                <a href="${basePath}pages/cart/cartPage.html" class="header__action" aria-label="Shopping cart">
 
                     <svg viewBox="0 0 24 24" fill="none">
                         <path
@@ -353,4 +357,32 @@ export function renderHeader(basePath , activePage) {
 
         </div>
     `;
+}
+
+export function initHeader(root) {
+
+    const cartCountElement = root.querySelector("#cart-count");
+    const wishlistCountElement = root.querySelector("#wishlist-count");
+
+    function updateHeaderCounts() {
+
+        if (cartCountElement) {
+            cartCountElement.textContent = getCartCount();
+        }
+
+        if (wishlistCountElement) {
+            wishlistCountElement.textContent = getWishlistCount();
+        }
+
+    }
+
+    // Set initial counts
+    updateHeaderCounts();
+
+    // Subscribe to store changes
+    const unsubscribe = subscribe(() => {
+        updateHeaderCounts();
+    });
+
+    return unsubscribe;
 }

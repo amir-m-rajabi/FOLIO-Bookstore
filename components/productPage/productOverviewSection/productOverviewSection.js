@@ -1,3 +1,7 @@
+import { getCartQuantity , addToCart , updateCartQuantity , removeFromCart } from "../../../js/store/cart.js";
+import { toggleWishlist , isInWishlist } from "../../../js/store/wishlist.js";
+import { subscribe } from "../../../js/store/store.js";
+
 const HOME_ICON = `
     <svg viewBox="0 0 24 24" fill="none">
         <path d="m3 10 9-7 9 7" />
@@ -232,6 +236,7 @@ export function renderProductOverview(product) {
                         <button
                             type="button"
                             class="product-summary__wishlist"
+                            aria-label="Add to wishlist"
                         >
                             ${HEART_ICON}
                         </button>
@@ -271,4 +276,177 @@ export function renderProductOverview(product) {
 
         </div>
     `;
+}
+
+export function initProductOverview(root, product) {
+
+    const actions = root.querySelector(".product-summary__actions");
+
+    if (!actions) return;
+
+    const quantityValue = actions.querySelector(
+        ".product-summary__quantity-value"
+    );
+
+    const decreaseButton = actions.querySelector(
+        '[data-action="decrease"]'
+    );
+
+    const increaseButton = actions.querySelector(
+        '[data-action="increase"]'
+    );
+
+    const addToCartButton = actions.querySelector(
+        ".product-summary__add-to-cart"
+    );
+
+    const wishlistButton = actions.querySelector(
+        ".product-summary__wishlist"
+    );
+
+    const productId = String(product.id);
+    const stock = product.stock;
+
+
+    // ==========================================
+    // UPDATE PURCHASE UI
+    // ==========================================
+
+    const updatePurchaseUI = () => {
+
+        const quantity = getCartQuantity(productId);
+
+        quantityValue.textContent = quantity;
+
+        decreaseButton.disabled = quantity <= 0;
+
+        increaseButton.disabled = quantity >= stock;
+
+        addToCartButton.classList.toggle(
+            "is-in-cart",
+            quantity > 0
+        );
+
+        if (stock <= 0) {
+
+            addToCartButton.disabled = true;
+
+            addToCartButton.querySelector("span").textContent =
+                "OUT OF STOCK";
+
+        } else {
+
+            addToCartButton.disabled = false;
+
+            addToCartButton.querySelector("span").textContent =
+                quantity > 0
+                    ? "REMOVE FROM CART"
+                    : "ADD TO CART";
+
+        }
+
+        const isWishlisted = isInWishlist(productId);
+
+        wishlistButton.classList.toggle(
+            "is-active",
+            isWishlisted
+        );
+
+        wishlistButton.setAttribute(
+            "aria-label",
+            isWishlisted
+                ? "Remove from wishlist"
+                : "Add to wishlist"
+        );
+
+    };
+
+
+    // ==========================================
+    // INCREASE QUANTITY
+    // ==========================================
+
+    increaseButton.addEventListener("click", () => {
+
+        const currentQuantity = getCartQuantity(productId);
+
+        if (currentQuantity < stock) {
+
+            updateCartQuantity(
+                productId,
+                currentQuantity + 1
+            );
+
+        }
+
+    });
+
+
+    // ==========================================
+    // DECREASE QUANTITY
+    // ==========================================
+
+    decreaseButton.addEventListener("click", () => {
+
+        const currentQuantity = getCartQuantity(productId);
+
+        if (currentQuantity > 0) {
+
+            updateCartQuantity(
+                productId,
+                currentQuantity - 1
+            );
+
+        }
+
+    });
+
+
+    // ==========================================
+    // ADD / REMOVE FROM CART
+    // ==========================================
+
+    addToCartButton.addEventListener("click", () => {
+
+        const currentQuantity = getCartQuantity(productId);
+
+        if (currentQuantity === 0) {
+
+            if (stock > 0) {
+                addToCart(productId, 1);
+            }
+
+        } else {
+
+            removeFromCart(productId);
+
+        }
+
+    });
+
+
+    // ==========================================
+    // WISHLIST
+    // ==========================================
+
+    wishlistButton.addEventListener("click", () => {
+
+        toggleWishlist(productId);
+
+    });
+
+
+    // ==========================================
+    // STORE SUBSCRIPTION
+    // ==========================================
+
+    const unsubscribe = subscribe(() => {
+        updatePurchaseUI();
+    });
+
+
+    updatePurchaseUI();
+
+    return unsubscribe;
+
 }

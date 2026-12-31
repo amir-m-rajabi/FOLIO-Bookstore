@@ -1,9 +1,9 @@
-import { renderHeader } from "../../components/header/header.js";
+import { renderHeader, initHeader } from "../../components/header/header.js";
 import { renderFooter } from "../../components/footer/footer.js";
 import { renderShopHeroSection } from "../../components/shopPage/shopHeroSection/shop-hero.js";
 import { renderShopCatalogSection } from "../../components/shopPage/shopCatalogSection/shopCatalogSection.js";
 import { products } from "../../data/products.js";
-import { createProductCard } from "../../components/productCard/productCard.js";
+import { createProductCard, initProductCards , syncProductCards } from "../../components/productCard/productCard.js";
 
 
 // ==========================================
@@ -16,7 +16,10 @@ const shopHeroRoot = document.querySelector(".shop-hero");
 const shopCatalogRoot = document.querySelector(".shop-catalog");
 
 headerRoot.innerHTML = renderHeader("../../", "shop");
+initHeader(headerRoot);
+
 footerRoot.innerHTML = renderFooter("../../");
+
 shopHeroRoot.innerHTML = renderShopHeroSection();
 shopCatalogRoot.innerHTML = renderShopCatalogSection();
 
@@ -57,8 +60,6 @@ const PRODUCTS_PER_PAGE = 12;
 let filteredProducts = [...products];
 let currentPage = 1;
 let totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
-
-const cartState = new Map();
 
 
 // ==========================================
@@ -339,13 +340,7 @@ const renderProducts = () => {
         .map((product) => createProductCard(product, "../../"))
         .join("");
 
-    displayedProducts.forEach((product) => {
-        const quantity = cartState.get(product.id) || 0;
-
-        if (quantity > 0) {
-            updateShopProductCard(product.id, quantity);
-        }
-    });
+    syncProductCards(productGrid);    
 
     productGrid.classList.remove("is-changing");
 
@@ -355,71 +350,6 @@ const renderProducts = () => {
 
     updateResultsCount();
 };
-
-
-// ==========================================
-// UPDATE PRODUCT CARD
-// ==========================================
-
-const updateShopProductCard = (productId, quantity) => {
-    const cartControl = productGrid.querySelector(
-        `.product-card__cart-control[data-product-id="${productId}"]`
-    );
-
-    if (!cartControl) return;
-
-    const quantityValue = cartControl.querySelector(
-        ".product-card__quantity-value"
-    );
-
-    if (quantity > 0) {
-        cartControl.classList.add("is-active");
-        quantityValue.textContent = quantity;
-    } else {
-        cartControl.classList.remove("is-active");
-    }
-};
-
-
-// ==========================================
-// SHOP CART EVENTS
-// ==========================================
-
-productGrid.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-
-    if (!button) return;
-
-    const cartControl = button.closest(
-        ".product-card__cart-control"
-    );
-
-    if (!cartControl) return;
-
-    const productId = Number(cartControl.dataset.productId);
-
-    let quantity = cartState.get(productId) || 0;
-
-    if (button.classList.contains("product-card__cart")) {
-        quantity = 1;
-    } else if (
-        button.classList.contains("product-card__quantity-btn--increase")
-    ) {
-        quantity++;
-    } else if (
-        button.classList.contains("product-card__quantity-btn--decrease")
-    ) {
-        quantity--;
-    }
-
-    if (quantity > 0) {
-        cartState.set(productId, quantity);
-    } else {
-        cartState.delete(productId);
-    }
-
-    updateShopProductCard(productId, quantity);
-});
 
 
 // ==========================================
@@ -475,3 +405,5 @@ showGenresButton.addEventListener("click", () => {
 
 renderProducts();
 renderPagination();
+
+initProductCards(document);

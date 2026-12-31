@@ -1,108 +1,8 @@
 import { products } from "../../../data/products.js";
-import { createProductCard } from "../../productCard/productCard.js";
-
-
-// ==========================================
-// CART STATE
-// ==========================================
-
-const cartState = new Map();
-
-
-// ==========================================
-// UPDATE PRODUCT CARDS
-// ==========================================
-
-function updateProductCards(productId, quantity) {
-
-    const bookshelfRoot = document.querySelector(".bookshelf-section");
-
-    const productCards = bookshelfRoot.querySelectorAll(
-        ".product-card"
-    );
-
-    productCards.forEach((card) => {
-
-        if (card.dataset.productId !== productId) return;
-
-        const cartControl = card.querySelector(
-            ".product-card__cart-control"
-        );
-
-        const quantityValue = card.querySelector(
-            ".product-card__quantity-value"
-        );
-
-        cartControl.classList.toggle("is-active", quantity > 0);
-
-        quantityValue.textContent = quantity;
-    });
-}
-
-
-// ==========================================
-// INITIALIZE BOOKSHELF CART
-// ==========================================
-
-export function initBookshelfCart() {
-
-    const bookshelfRoot = document.querySelector(".bookshelf-section");
-
-    if (!bookshelfRoot) return;
-
-    bookshelfRoot.addEventListener("click", (event) => {
-
-        const button = event.target.closest("button");
-
-        if (!button) return;
-
-        const productCard = button.closest(".product-card");
-
-        if (!productCard) return;
-
-        const productId = productCard.dataset.productId;
-
-        let quantity = cartState.get(productId) || 0;
-
-        if (button.classList.contains("product-card__cart")) {
-
-            quantity = 1;
-
-        } else if (
-            button.classList.contains(
-                "product-card__quantity-btn--increase"
-            )
-        ) {
-
-            quantity++;
-
-        } else if (
-            button.classList.contains(
-                "product-card__quantity-btn--decrease"
-            )
-        ) {
-
-            quantity--;
-
-        } else {
-
-            return;
-        }
-
-
-        if (quantity > 0) {
-
-            cartState.set(productId, quantity);
-
-        } else {
-
-            cartState.delete(productId);
-        }
-
-        updateProductCards(productId, quantity);
-
-    });
-}
+import {
+    createProductCard,
+    syncProductCards
+} from "../../productCard/productCard.js";
 
 
 // ==========================================
@@ -214,7 +114,10 @@ export const renderBookshelfSection = () => {
 const createInfiniteCarousel = (row, direction) => {
 
     const track = row.querySelector(".bookshelf__track");
-    const originalGroup = track?.querySelector(".bookshelf__group");
+
+    const originalGroup = track?.querySelector(
+        ".bookshelf__group"
+    );
 
     if (!track || !originalGroup) return;
 
@@ -244,6 +147,7 @@ const createInfiniteCarousel = (row, direction) => {
     const buildInfiniteTrack = () => {
 
         cancelAnimationFrame(animationId);
+
         animationId = null;
 
         track.innerHTML = "";
@@ -269,6 +173,7 @@ const createInfiniteCarousel = (row, direction) => {
             const clone = original.cloneNode(true);
 
             track.insertBefore(clone, track.firstChild);
+
         }
 
 
@@ -279,7 +184,15 @@ const createInfiniteCarousel = (row, direction) => {
             const clone = original.cloneNode(true);
 
             track.appendChild(clone);
+
         }
+
+
+        // ----------------------------------
+        // SYNC CLONED PRODUCT CARDS
+        // ----------------------------------
+
+        syncProductCards(track);
 
 
         position = -copiesPerSide * groupWidth;
@@ -289,6 +202,7 @@ const createInfiniteCarousel = (row, direction) => {
         lastTime = 0;
 
         startAnimation();
+
     };
 
 
@@ -301,6 +215,7 @@ const createInfiniteCarousel = (row, direction) => {
         const loopWidth = groupWidth;
 
         const minPosition = -(copiesPerSide + 1) * loopWidth;
+
         const maxPosition = -(copiesPerSide - 1) * loopWidth;
 
         if (position <= minPosition) {
@@ -312,6 +227,7 @@ const createInfiniteCarousel = (row, direction) => {
         }
 
         track.style.transform = `translate3d(${position}px, 0, 0)`;
+
     };
 
 
@@ -322,7 +238,9 @@ const createInfiniteCarousel = (row, direction) => {
     const animate = (time) => {
 
         if (isHovered || isDragging) {
+
             animationId = null;
+
             return;
         }
 
@@ -330,7 +248,10 @@ const createInfiniteCarousel = (row, direction) => {
             lastTime = time;
         }
 
-        const deltaTime = Math.min((time - lastTime) / 1000, 0.05);
+        const deltaTime = Math.min(
+            (time - lastTime) / 1000,
+            0.05
+        );
 
         lastTime = time;
 
@@ -345,6 +266,7 @@ const createInfiniteCarousel = (row, direction) => {
         updatePosition();
 
         animationId = requestAnimationFrame(animate);
+
     };
 
 
@@ -355,6 +277,7 @@ const createInfiniteCarousel = (row, direction) => {
         lastTime = 0;
 
         animationId = requestAnimationFrame(animate);
+
     };
 
 
@@ -365,6 +288,7 @@ const createInfiniteCarousel = (row, direction) => {
         animationId = null;
 
         lastTime = 0;
+
     };
 
 
@@ -377,6 +301,7 @@ const createInfiniteCarousel = (row, direction) => {
         isHovered = true;
 
         stopAnimation();
+
     });
 
 
@@ -387,6 +312,7 @@ const createInfiniteCarousel = (row, direction) => {
         if (!isDragging) {
             startAnimation();
         }
+
     });
 
 
@@ -416,6 +342,7 @@ const createInfiniteCarousel = (row, direction) => {
         dragStartPosition = position;
 
         row.setPointerCapture(event.pointerId);
+
     });
 
 
@@ -428,6 +355,7 @@ const createInfiniteCarousel = (row, direction) => {
         position = dragStartPosition + distance;
 
         updatePosition();
+
     });
 
 
@@ -444,6 +372,7 @@ const createInfiniteCarousel = (row, direction) => {
         if (!isHovered) {
             startAnimation();
         }
+
     };
 
 
@@ -460,6 +389,7 @@ const createInfiniteCarousel = (row, direction) => {
         if (!isHovered) {
             startAnimation();
         }
+
     });
 
 
@@ -512,7 +442,9 @@ const createInfiniteCarousel = (row, direction) => {
         clearTimeout(resizeTimeout);
 
         resizeTimeout = setTimeout(() => {
+
             buildInfiniteTrack();
+
         }, 150);
 
     });
@@ -523,6 +455,7 @@ const createInfiniteCarousel = (row, direction) => {
     // Initial setup
 
     buildInfiniteTrack();
+
 };
 
 
