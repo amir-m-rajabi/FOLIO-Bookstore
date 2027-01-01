@@ -1,6 +1,7 @@
 import { getCartCount } from "../../js/store/cart.js";
 import { getWishlistCount } from "../../js/store/wishlist.js";
 import { subscribe } from "../../js/store/store.js";
+import { renderSearch , initSearch } from "../search/search.js";
 
 export function renderHeader(basePath , activePage) {
     return `
@@ -298,28 +299,8 @@ export function renderHeader(basePath , activePage) {
 
 
             <!-- Search -->
-            <form class="header__search" role="search">
-
-                <button
-                    type="submit"
-                    class="search__button"
-                    aria-label="Search books"
-                >
-                    <svg viewBox="0 0 24 24" fill="none">
-                        <circle cx="11" cy="11" r="7"></circle>
-                        <path d="m16 16 4 4"></path>
-                    </svg>
-                </button>
-
-                <input
-                    type="search"
-                    class="search__input"
-                    placeholder="Search books..."
-                    aria-label="Search books"
-                />
-
-            </form>
-
+            
+            ${renderSearch(basePath)}
 
             <!-- Header Actions -->
             <div class="header__actions">
@@ -364,6 +345,8 @@ export function initHeader(root) {
     const cartCountElement = root.querySelector("#cart-count");
     const wishlistCountElement = root.querySelector("#wishlist-count");
 
+    initSearch(root.querySelector(".search"));
+
     function updateHeaderCounts() {
 
         if (cartCountElement) {
@@ -378,6 +361,12 @@ export function initHeader(root) {
 
     // Set initial counts
     updateHeaderCounts();
+
+    const searchRoot = root.querySelector(".search");
+
+    if (searchRoot) {
+        initSearch(searchRoot);
+    }
 
     // Subscribe to store changes
     const unsubscribe = subscribe(() => {
