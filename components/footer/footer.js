@@ -6,7 +6,7 @@ export function renderFooter(basePath){
         <div class="footer__main">
           <!-- Brand -->
           <div class="footer__brand">
-            <a href="index.html" class="footer__logo">
+            <a href="${basePath}index.html" class="footer__logo">
               <img src="${basePath}assets/icon/FaviconLogo.png" alt="" />
               <span>OLIO</span>
             </a>

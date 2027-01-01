@@ -3,7 +3,7 @@ import { genres } from "../../../data/genres.js";
 function renderGenreCard(genre) {
   return `
         <a
-            href="shop.html?genre=${genre.slug}"
+            href="./pages/shop/shop.html?genre=${genre.slug}"
             class="genre-card"
             style="--genre-image: url('../../../assets/images/genres/${genre.image}')"
         >
@@ -259,7 +259,7 @@ export function initGenreCarousel() {
 
     track.style.scrollBehavior = "auto";
 
-    track.setPointerCapture(event.pointerId);
+    // track.setPointerCapture(event.pointerId);
 
     stopAutoplay();
   });
@@ -270,7 +270,10 @@ export function initGenreCarousel() {
     const distance = event.clientX - startX;
 
     if (Math.abs(distance) > 5) {
-      hasDragged = true;
+      if(!hasDragged){
+        hasDragged = true;
+        track.setPointerCapture(event.pointerId)
+      }
     }
 
     track.scrollLeft = startScrollLeft - distance;

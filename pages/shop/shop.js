@@ -71,37 +71,39 @@ const sortProducts = (products) => {
     const sortedProducts = [...products];
 
     switch (sortValue) {
-        case "newest":
-            sortedProducts.sort(
-                (a, b) => b.publicationYear - a.publicationYear
+        case "featured":
+            return sortedProducts.filter((product) =>
+                product.collections.includes("featured")
             );
-            break;
+
+        case "bestselling":
+            return sortedProducts.filter((product) =>
+                product.collections.includes("best-sellers")
+            );
+
+        case "newest":
+            return sortedProducts.filter((product) =>
+                product.collections.includes("new-arrivals")
+            );
 
         case "price-low":
-            sortedProducts.sort(
-                (a, b) => a.price - b.price
-            );
+            sortedProducts.sort((a, b) => a.price - b.price);
             break;
 
         case "price-high":
-            sortedProducts.sort(
-                (a, b) => b.price - a.price
-            );
+            sortedProducts.sort((a, b) => b.price - a.price);
             break;
 
         case "rating":
-            sortedProducts.sort(
-                (a, b) => b.rating - a.rating
-            );
+            sortedProducts.sort((a, b) => b.rating - a.rating);
             break;
-
-        case "featured":
-        default:
+        case "default":
             return sortedProducts;
-    }
+        }
 
-    return sortedProducts;
+        return sortedProducts;
 };
+
 
 
 // ==========================================
@@ -398,12 +400,44 @@ showGenresButton.addEventListener("click", () => {
         : "Show All Genres";
 });
 
+// ==========================================
+// INITIALIZE FILTERS FROM URL
+// ==========================================
+
+const urlParams = new URLSearchParams(window.location.search);
+
+const selectedCategory = urlParams.get("category");
+const selectedGenre = urlParams.get("genre");
+const selectedSort = urlParams.get("sort");
+
+if (selectedCategory) {
+    const categoryCheckbox = [...categoryFilters].find(
+        (checkbox) => checkbox.value === selectedCategory
+    );
+
+    if (categoryCheckbox) {
+        categoryCheckbox.checked = true;
+    }
+}
+
+if (selectedGenre) {
+    const genreCheckbox = [...genreFilters].find(
+        (checkbox) => checkbox.value === selectedGenre
+    );
+
+    if (genreCheckbox) {
+        genreCheckbox.checked = true;
+    }
+}
+
+if (selectedSort) {
+    sortSelect.value = selectedSort;
+}
 
 // ==========================================
 // INITIAL RENDER
 // ==========================================
 
-renderProducts();
-renderPagination();
+applyFilters();
 
 initProductCards(document);

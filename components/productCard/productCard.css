@@ -205,8 +205,13 @@
 }
 
 .product-card__author {
+    overflow: hidden;
+
     color: var(--color-text-secondary);
     font-size: 0.82rem;
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 

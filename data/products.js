@@ -950,7 +950,7 @@ export const products = [
         language: 'English',
         publicationYear: 1532,
         format: 'Paperback',
-        collections: []
+        collections: ['new-arrivals']
     },
     {
         id: 47,
@@ -1031,7 +1031,7 @@ export const products = [
         language: 'English',
         publicationYear: 1949,
         format: 'Paperback',
-        collections: []
+        collections: ['new-arrivals']
     },
     {
         id: 51,
@@ -1112,7 +1112,7 @@ export const products = [
         language: 'English',
         publicationYear: 2018,
         format: 'Paperback',
-        collections: []
+        collections: ['new-arrivals']
     },
 
     // ==========================================
@@ -1136,7 +1136,7 @@ export const products = [
         language: 'English',
         publicationYear: 1993,
         format: 'Paperback',
-        collections: []
+        collections: ['new-arrivals']
     },
     {
         id: 56,
@@ -1260,7 +1260,7 @@ export const products = [
         language: 'English',
         publicationYear: 1969,
         format: 'Hardcover',
-        collections: ['best-sellers']
+        collections: []
     },
     {
         id: 62,
@@ -1384,7 +1384,7 @@ export const products = [
         language: 'English',
         publicationYear: 2008,
         format: 'Paperback',
-        collections: ['best-sellers']
+        collections: []
     },
     {
         id: 68,
